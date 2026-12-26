@@ -1,0 +1,4 @@
+Compiler metadata entries for lambda lifting 3 and specialization 216. None is allowed as a theorem dependency.
+Audit passed. Modules 590, theorem declarations including generated auxiliaries 5078, axiom dependencies [propext,
+ Classical.choice,
+ Quot.sound].

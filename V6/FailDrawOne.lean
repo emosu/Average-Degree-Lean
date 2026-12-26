@@ -1,0 +1,95 @@
+import V6.FailDrawAverage
+import V6.FailDrawLabels
+import V6.FailPairLink
+
+/-! Conditional on one tested walk and its label, at most 34/k
+of the ordered draws have to be discarded. -/
+namespace V6.FailDraw
+open Color Row FailSelect Finset DCount Loss
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2100000
+variable {V : Type} {D l : ℕ} {P B : Color V D} {x y z w t u : V}
+  {a e β g h d i j : Fin D} {A I O T W : Finset (Fin D)} {X : Finset V}
+  {R : Fin D → V → Finset (V × V)} {p : V × V}
+
+variable [Fintype V]
+
+theorem Allowed.one (a : Allowed P x y e l d t p) :
+    ∃ S : Finset (Fin D), S.card ≤ 17 ∧ ∀ i ∈ P.missing x, ∀ j ∈ (P.missing x).erase i,
+      1 ≤ firstPrice P x t d i + stagePrice P x y e l d t p i j + rowPrice P x d t p i j +
+        (bar S i+bar S j) := by
+  obtain ⟨g,β,_,wt,mt,tx,T,_,ts,tg,td,pay⟩ := a
+  let S := insert g (insert d T)
+  have sc : S.card ≤ 17 := (card_insert_le _ _).trans (Nat.succ_le_succ
+    ((card_insert_le _ _).trans (Nat.succ_le_succ ts)))
+  refine ⟨S,sc,?_⟩
+  intro i hi j hj
+  have f : 0 ≤ firstPrice P x t d i := ite_nonneg zero_le_one le_rfl
+  have b := stagePrice_nn P x y e l d t p i j
+  have c := rowPrice_nn P x d t p i j
+  have bi : 0 ≤ bar S i := ite_nonneg zero_le_one le_rfl
+  have bj : 0 ≤ bar S j := ite_nonneg zero_le_one le_rfl
+  by_cases si : i ∈ S
+  · have q : bar S i = 1 := if_pos si
+    linarith only [q,bj,f,b,c]
+  by_cases sj : j ∈ S
+  · have q : bar S j = 1 := if_pos sj
+    linarith only [q,bi,f,b,c]
+  simp only [S,mem_insert,not_or] at si sj
+  have gd : g ≠ d := fun h => mt ⟨_,h ▸ P.symm wt⟩
+  have draw := valid rfl gd hi hj si.1 si.2.1
+  have dj := avoids tg td si.2.2 sj.2.2 (P.missing x)
+  rcases pay _ _ draw dj with ⟨do',hit⟩|mid|last
+  · rw [outside_first do'] at hit
+    have v : firstPrice P x t d i = 1 := if_pos ⟨do',hit⟩
+    linarith only [v,b,c,bi,bj]
+  · have v : 1 ≤ stagePrice P x y e l d t p i j := by
+      unfold stagePrice
+      refine le_trans ?_ (single_le_sum (fun _ _ => ite_nonneg zero_le_one le_rfl) (mem_univ g))
+      rw [if_pos ⟨mid,draw.distinct.symm⟩]
+    linarith only [v,f,c,bi,bj]
+  · have v : 1 ≤ rowPrice P x d t p i j := by
+      unfold rowPrice
+      refine le_trans ?_ (single_le_sum (fun _ _ =>
+        sum_nonneg fun _ _ => ite_nonneg zero_le_one le_rfl) (mem_univ g))
+      refine le_trans ?_ (single_le_sum (fun _ _ => ite_nonneg zero_le_one le_rfl) (mem_univ β))
+      rw [if_pos ⟨tx,last,draw.distinct.symm⟩]
+    linarith only [v,f,b,bi,bj]
+
+omit [Fintype V] in
+theorem first_avg (ha : A = P.missing x) (hk : 2 ≤ A.card) (d : Fin D) (t : V) :
+    avg A (fun i _ => firstPrice P x t d i) = freq (P.pathRecord x A d) t := by
+  rw [avg_first hk (firstPrice P x t d)]
+  change _ = FailWalk.f₁ P x A A d t
+  rw [FailWalk.first_frequency (Subset.refl A) ha]
+  subst A
+  unfold firstPrice
+  rw [sum_boole]
+  congr 3
+  apply Subset.antisymm
+  · exact fun i hi => mem_filter.mpr ⟨(mem_filter.mp hi).1,(mem_filter.mp hi).2.2⟩
+  · exact fun i hi => mem_filter.mpr ⟨(mem_filter.mp hi).1,
+      FailWalk.first_outside (Subset.refl _) rfl hi,(mem_filter.mp hi).2⟩
+
+def price (P : Color V D) (x y : V) (e : Fin D) (l : ℕ) (A : Finset (Fin D))
+    (d : Fin D) (t : V) (p : V × V) :=
+  avg A (stagePrice P x y e l d t p) + avg A (rowPrice P x d t p)
+
+theorem Allowed.average (a : Allowed P x y e l d t p) (ha : A = P.missing x)
+    (hk : 2 ≤ A.card) :
+    1 ≤ freq (P.pathRecord x A d) t + price P x y e l A d t p + 34/A.card := by
+  obtain ⟨S,ss,u⟩ := a.one
+  subst A
+  have h := avg_mono (f:=fun _ _ => 1) hk u
+  rw [avg_const hk, avg_add _ _ (fun i j => bar S i+bar S j),
+    avg_add _ _ (rowPrice P x d t p),avg_add _ (fun i _ => firstPrice P x t d i)
+      (stagePrice P x y e l d t p), first_avg rfl hk] at h
+  have r := (avg_bar hk S).trans (div_le_div_of_nonneg_right
+    (show 2*(S.card:ℝ) ≤ 34 by exact_mod_cast (show 2*S.card ≤ 34 by omega))
+    (Nat.cast_nonneg _))
+  unfold price
+  linarith only [h,r]
+
+end
+end V6.FailDraw

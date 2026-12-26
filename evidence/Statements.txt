@@ -1,0 +1,1225 @@
+V6.Graph.Critical.theorem_1 {V : Type} [Fintype V] {G : V6.Graph V} {D : ℕ} (h : G.Critical D) :
+  G.LocalBound D ∧ ↑D - 23 / 2 < G.avg
+V6.Graph.uniform_target : V6.Graph.UniformTarget
+V6.Uni.large_uniform {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} (h : G.Critical D) (hd : 36 ≤ D) : G.LocalBound D
+V6.Uni.q_range {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {x y : V} (h : G.Critical D) (hd : 36 ≤ D)
+  (r : V6.Uni.Data G D) (hy : y ∈ G.N x) : 1 / ↑D ≤ V6.Uni.q r x y ∧ V6.Uni.q r x y ≤ V6.Uni.s G D x - 1 / ↑D
+V6.Uni.sum_gain {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {U : Finset V} (h : G.Critical D) (hd : 36 ≤ D)
+  (r : V6.Uni.Data G D) (n : V → ℕ) (hu : U.Nonempty) :
+  ∑ x ∈ U, V6.Uniform.Bu (G.p D x) <
+    ∑ x ∈ U, V6.Uni.gainY r n x + ∑ x ∈ U, V6.Uni.gainW r x + ∑ x ∈ U, V6.Uni.bonus G D x
+V6.Uni.y_bound {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} (h : G.Critical D) (hd : 36 ≤ D) (r : V6.Uni.Data G D)
+  (U : Finset V) : ∃ n M, ∑ x ∈ U, V6.Uni.gainY r n x ≤ V6.Uni.energy (V6.Uni.Y G U) M
+V6.Uni.w_bound {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} (h : G.Critical D) (hd : 36 ≤ D) (r : V6.Uni.Data G D)
+  (U : Finset V) :
+  ∃ P, ∑ x ∈ U, V6.Uni.gainW r x ≤ V6.Uni.energy (V6.Uni.W G D U) P ∧ ∀ (z : V), P z ≤ 11 / 12 * V6.Uni.J G D U z
+V6.Uni.k_bound {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} (h : G.Critical D) (hd : 36 ≤ D) (r : V6.Uni.Data G D)
+  (U : Finset V) (P : V → ℝ) (hp : ∀ (z : V), P z ≤ 11 / 12 * V6.Uni.J G D U z) :
+  ∃ K, ∑ x ∈ U, V6.Uni.bonus G D x ≤ V6.Uni.energy (fun z => V6.Uni.W G D U z - P z) K
+V6.Uni.of_square {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} (h : G.Critical D) (hd : 36 ≤ D) {U : Finset V}
+  (goal : ∑ x ∈ U, V6.Uniform.Bu (G.p D x) < ∑ z, V6.Uni.Y G U z ^ 2 + ∑ z, V6.Uni.W G D U z ^ 2) :
+  2 * ∑ x ∈ U, G.p D x < 23 * (G.ball2 U).card
+V6.Graph.Critical.established_range {V : Type} [Fintype V] {G : V6.Graph V} {D : ℕ} (h : G.Critical D) (hD : D ≤ 35) :
+  G.LocalBound D ∧ ↑D - 23 / 2 < G.avg
+V6.Graph.Critical.uniform_ball1_35 {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {U : Finset V} (h : G.Critical D)
+  (hD : D ≤ 35) (hu : U.Nonempty) : 2 * ∑ x ∈ U, G.p D x < 23 * (G.ball1 U).card
+V6.Graph.Critical.uniform_35 {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {U : Finset V} (h : G.Critical D)
+  (hD : D ≤ 35) (hu : U.Nonempty) : 2 * ∑ x ∈ U, G.p D x < 23 * (G.ball2 U).card
+V6.Graph.Critical.average_iff {V : Type} [Fintype V] {G : V6.Graph V} {D : ℕ} (h : G.Critical D) (c : ℝ) :
+  ↑D - c < G.avg ↔ ↑(∑ x, G.p D x) < c * ↑(Fintype.card V)
+V6.Graph.Critical.two_good {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {x : V} (h : G.Critical D) (hD : 31 ≤ D)
+  (hx : G.deg x ≤ 10) : 2 ≤ (G.goodAt D x).card
+V6.Graph.Critical.eq21 {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} (h : G.Critical D) (w : V) (a : ℝ) (ha : 0 ≤ a) :
+  ∑ v ∈ G.N w, max (↑(G.p D v) - a) 0 ≤ 1 / 4 * max (↑(G.deg w) - 1 - a) 0 ^ 2
+V6.Graph.theorem_2 :
+  ∃ D₀, ∀ (V : Type) [inst : Fintype V] (G : V6.Graph V) (D : ℕ), D₀ ≤ D → G.Critical D → ↑D - 5 < G.avg
+V6.Graph.large_target : V6.Graph.LargeTarget
+V6.Asym.thresholds {ε : ℝ} (ep : 0 < ε) (eu : ε ≤ 1) : ∃ M, ∀ᶠ (D : ℕ) in Filter.atTop, V6.Asym.Conditions D M ε
+V6.Asym.Conditions (D M : ℕ) (ε : ℝ) : Prop
+V6.Asym.select_set {V : Type} [Fintype V] {ε : ℝ} (G : V6.Graph V) (D : ℕ) (x : V) (ep : 0 ≤ ε) :
+  Nonempty (V6.Asym.Choice G D x ε)
+V6.Asym.Choice.compare_mean {V : Type} [Fintype V] {D l : ℕ} {P : V6.Color V D} {G : V6.Graph V} {x y : V} {e : Fin D}
+  {I : Finset (Fin D)} {ε : ℝ} (c : V6.Asym.Choice G D x ε) {fixed : Bool} (h : G.Critical D)
+  (frame : V6.Graph.Chain.Frame G P x y) (ok : V6.Joint.ActiveEvent G P x y e fixed I l 24 ε) :
+  (V6.Loss.mean fun Q => V6.Asym.spot D (V6.Joint.primed G (↑Q) x y e fixed I l)) ≤ c.q + ε
+V6.Asym.fixed_spot {V : Type} [Fintype V] {D l M : ℕ} {P : V6.Color V D} {G : V6.Graph V} {x y : V} {e : Fin D}
+  {I : Finset (Fin D)} {ε : ℝ} (c : V6.Asym.Choice G D x ε) (crit : G.Critical D) (f : V6.Graph.Chain.Frame G P x y)
+  (hd : 2 ≤ D) (good : V6.Joint.Tp G D y ≤ Real.log ↑D) (hm : G.p D x ≤ M)
+  (small : V6.FailWalk.priceError D (P.missing x).card ≤ ε) (ok : V6.Joint.ActiveEvent G P x y e true I l 24 ε) :
+  (V6.Loss.mean fun Q => V6.Asym.spot D (V6.Joint.candidates (↑Q) x y e true I l)) ≤ c.q + V6.Asym.slack G D M ε x
+V6.Asym.all_rows {V : Type} [Fintype V] {D M : ℕ} {G : V6.Graph V} {ε : ℝ} (r : V6.Asym.Conditions D M ε)
+  (h : G.Critical D) (c : (x : V) → V6.Asym.Choice G D x ε) :
+  ∃ F τ,
+    (∀ x ∈ V6.Asym.roots G D, ∀ y ∈ G.N x, V6.Asym.RowBound G D M x y (c x) (F x y) (τ x y)) ∧
+      ∀ x ∈ V6.Asym.roots G D, ∀ y ∉ G.N x, τ x y = fun x => 0
+V6.Asym.large_row {V : Type} [Fintype V] {D M : ℕ} {P : V6.Color V D} {G : V6.Graph V} {x y : V} {e : Fin D} {ε : ℝ}
+  (r : V6.Asym.Conditions D M ε) (h : G.Critical D) (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e)
+  (c : V6.Asym.Choice G D x ε) (hx : x ∈ V6.Asym.roots G D) (big : M < G.p D x) :
+  ∃ F τ, V6.Asym.RowBound G D M x y c F τ
+V6.Asym.fixed_row {V : Type} [Fintype V] {D M : ℕ} {P : V6.Color V D} {G : V6.Graph V} {x y : V} {e : Fin D} {ε : ℝ}
+  (r : V6.Asym.Conditions D M ε) (h : G.Critical D) (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e)
+  (c : V6.Asym.Choice G D x ε) (hx : x ∈ V6.Asym.roots G D) (hm : G.p D x ≤ M)
+  (good : V6.Joint.Tp G D y ≤ Real.log ↑D) : ∃ F τ, V6.Asym.RowBound G D M x y c F τ
+V6.Asym.root_grow {V : Type} [Fintype V] {D M : ℕ} {G : V6.Graph V} {x : V} {ε : ℝ} {h τ : V → V → V → ℝ}
+  (crit : G.Critical D) (hd : 20 ≤ D) (ep : 0 ≤ ε) (eu : ε ≤ 1) (c : (x : V) → V6.Asym.Choice G D x ε)
+  (hx : x ∈ V6.Asym.roots G D) (rows : ∀ y ∈ G.N x, V6.Asym.RowBound G D M x y (c x) (h x y) (τ x y)) :
+  V6.Asym.ell G D x * V6.Weights.gain M (G.p D x) (↑(G.deg x) / ↑D) (c x).q ≤
+    ∑ t,
+            (V6.Asym.failures G D h x t *
+                (2 * V6.Asym.v G D M x * V6.Weights.W (G.p D t) -
+                  V6.Asym.v G D M x ^ 2 * V6.DCount.T2 G D (V6.Asym.load G D M x) t) +
+              V6.Asym.j G D M x * V6.Asym.survivor G D (V6.Asym.m G D c) τ x t * V6.Weights.W (G.p D t)) +
+          ∑ y,
+            V6.Asym.m G D c x y *
+              (2 * V6.Asym.mu G D M x * V6.Asym.D1 (G.p D y) -
+                  V6.Asym.T G D (fun t => V6.Weights.bx (↑D) (V6.Asym.mu G D M x) (V6.Asym.j G D M x) (c x).q (G.p D t))
+                    y +
+                V6.Asym.j G D M x * V6.Asym.T G D (fun t => V6.Weights.ψ (G.p D t)) y) -
+        V6.Asym.rel G D M ε x * 4 * V6.Asym.ell G D x +
+      V6.Asym.ell G D x * (18 * ε + 22 * V6.Asym.slack G D M ε x + 28 / ↑D + 8 * ↑M / ↑D)
+V6.Asym.coupling {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {ε : ℝ} {H : V → V → ℝ} {τ : V → V → V → ℝ} {e : V → ℝ}
+  (M : ℕ) (h : G.Critical D) (hd : 20 ≤ D) (c : (x : V) → V6.Asym.Choice G D x ε) (ep : 0 ≤ ε) (eu : ε ≤ 1)
+  (hp : ∀ x ∈ V6.Asym.roots G D, ∀ (t : V), 0 ≤ H x t)
+  (pr : ∀ x ∈ V6.Asym.roots G D, ∀ (y t : V), 0 ≤ τ x y t ∧ τ x y t ≤ 1)
+  (size : ∀ x ∈ V6.Asym.roots G D, ∀ (y : V), V6.Asym.T G D (τ x y) y ≤ (c x).q + e x)
+  (en : ∀ x ∈ V6.Asym.roots G D, 0 ≤ e x)
+  (sub :
+    ∀ x ∈ V6.Asym.roots G D, ∀ (t : V), H x t + V6.Asym.survivor G D (V6.Asym.m G D c) τ x t ≤ V6.Asym.Jx G D x t) :
+  ∑ x ∈ V6.Asym.roots G D,
+        (∑ t,
+              (H x t *
+                  (2 * V6.Asym.v G D M x * V6.Weights.W (G.p D t) -
+                    V6.Asym.v G D M x ^ 2 * V6.DCount.T2 G D (V6.Asym.load G D M x) t) +
+                V6.Asym.j G D M x * V6.Asym.survivor G D (V6.Asym.m G D c) τ x t * V6.Weights.W (G.p D t)) +
+            ∑ y,
+              V6.Asym.m G D c x y *
+                (2 * V6.Asym.mu G D M x * V6.Asym.D1 (G.p D y) -
+                    V6.Asym.T G D
+                      (fun t => V6.Weights.bx (↑D) (V6.Asym.mu G D M x) (V6.Asym.j G D M x) (c x).q (G.p D t)) y +
+                  V6.Asym.j G D M x * V6.Asym.T G D (fun t => V6.Weights.ψ (G.p D t)) y) -
+          e x * 4 * V6.Asym.ell G D x) +
+      (∑ t, 2 * V6.Weights.W (G.p D t) * V6.Asym.Q G D t - (11 / 40) ^ 2 * ∑ t, V6.Asym.T G D (V6.Asym.R G D) t ^ 2 +
+        V6.Uni.energy (V6.Asym.D' G D) fun y => 6 / 25 * V6.Asym.N G D c y) ≤
+    V6.Uni.energy (fun t => V6.Weights.W (G.p D t)) (V6.Asym.P₀ G D M H (V6.Asym.survivor G D (V6.Asym.m G D c) τ)) +
+      V6.Uni.energy (V6.Asym.D' G D) fun y => V6.Asym.mix G D M c y + 6 / 25 * V6.Asym.N G D c y
+V6.Asym.root_total {V : Type} [Fintype V] {D M : ℕ} {G : V6.Graph V} {ε : ℝ} (r : V6.Asym.Conditions D M ε)
+  (crit : G.Critical D) (c : (x : V) → V6.Asym.Choice G D x ε) {h τ : V → V → V → ℝ}
+  (rows : ∀ x ∈ V6.Asym.roots G D, ∀ y ∈ G.N x, V6.Asym.RowBound G D M x y (c x) (h x y) (τ x y))
+  (out : ∀ x ∈ V6.Asym.roots G D, ∀ y ∉ G.N x, τ x y = fun x => 0) :
+  ∃ P Y,
+    (∀ (z : V), P z ≤ 2 * V6.DCount.T2 G D (V6.FailWalk.loadWeight G D) z) ∧
+      ∑ x ∈ V6.Asym.roots G D, V6.Asym.ell G D x * V6.Weights.gain M (G.p D x) (↑(G.deg x) / ↑D) (c x).q +
+          (2 * ∑ t, V6.Weights.W (G.p D t) * V6.Asym.Q G D t -
+              (11 / 40) ^ 2 * ∑ t, V6.Asym.T G D (V6.Asym.R G D) t ^ 2 +
+            V6.Uni.energy (V6.Asym.D' G D) fun y => 6 / 25 * V6.Asym.N G D c y) ≤
+        V6.Asym.front G D P Y +
+          (12 * (18 * ε + 28 / ↑D + 8 * ↑M / ↑D) + 22 * (24 * ε + 24 * ↑M / Real.log ↑D)) * ↑(Fintype.card V)
+V6.Asym.aux_small {V : Type} [Fintype V] {G : V6.Graph V} {D : ℕ} {ε : ℝ} {M : ℕ} (r : V6.Asym.Conditions D M ε)
+  (h : G.Critical D) (c : (x : V) → V6.Asym.Choice G D x ε) :
+  ∑ x, V6.Asym.R G D x * V6.Weights.G (c x).q ≤
+    (2 * ∑ x, V6.Weights.W (G.p D x) * V6.Asym.Q G D x - (11 / 40) ^ 2 * ∑ x, V6.Asym.T G D (V6.Asym.R G D) x ^ 2 +
+        V6.Uni.energy (V6.Asym.D' G D) fun y => 6 / 25 * V6.Asym.N G D c y) +
+      1300 * ε * ↑(Fintype.card V)
+V6.Asym.mark_end {ε : ℝ} (ep : 0 < ε) :
+  ∀ᶠ (D : ℕ) in Filter.atTop,
+    ∀ {V : Type} [inst : Fintype V] {G : V6.Graph V} {π : V → V → V6.Color V D},
+      G.Critical D →
+        V6.LowSquare.Realizes G (V6.Uni.lows G D Finset.univ) π →
+          ∀ (P₀ : V → ℝ),
+            (∀ (z : V), P₀ z ≤ 2 * V6.DCount.T2 G D (V6.FailWalk.loadWeight G D) z) →
+              ∑ x, max (↑D - 3 * ↑(G.deg x)) 0 * V6.Weights.Z₀ (↑(G.deg x) / ↑D) ≤
+                V6.Uni.energy (fun z => V6.Weights.W (G.p D z) - P₀ z)
+                    (V6.LowSquare.K₀ G (V6.Uni.lows G D Finset.univ) π (3 / 8)) +
+                  ε * ↑(Fintype.card V)
+V6.Asym.two_squares {V : Type} [Fintype V] {D M : ℕ} {G : V6.Graph V} {ε : ℝ} (r : V6.Asym.Conditions D M ε)
+  (h : G.Critical D) (c : (x : V) → V6.Asym.Choice G D x ε) :
+  ∃ P Y, ∑ x, V6.Asym.score G D M (fun t => (c t).q) x ≤ V6.Asym.front G D P Y + 3101 * ε * ↑(Fintype.card V)
+V6.Asym.cancel {V : Type} [Fintype V] {G : V6.Graph V} {D M : ℕ} {q P Y : V → ℝ} {ε : ℝ} (h : G.Critical D)
+  (hd : 20000 ≤ D) (hM : 12 ≤ M) (hc : 3 * M ≤ 2 * D) (hq : ∀ (x : V), 0 ≤ q x ∧ q x ≤ ↑(G.deg x) / ↑D)
+  (he : ε ≤ 1 / 1000) (lower : ∑ x, V6.Asym.score G D M q x ≤ V6.Asym.front G D P Y + ε * ↑(Fintype.card V)) :
+  ↑D - 5 < G.avg
+V6.Asym.large_degree {V : Type} [Fintype V] {D M : ℕ} {G : V6.Graph V} {ε : ℝ} (r : V6.Asym.Conditions D M ε)
+  (he : 3101 * ε ≤ 1 / 1000) (h : G.Critical D) : ↑D - 5 < G.avg
+V6.Asym.ell_error {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {ε : ℝ} (M : ℕ) (h : G.Critical D) (hd : 20 ≤ D)
+  (ep : 0 ≤ ε) :
+  ∑ x ∈ V6.Asym.roots G D, V6.Asym.ell G D x * (18 * ε + 22 * V6.Asym.slack G D M ε x + 28 / ↑D + 8 * ↑M / ↑D) ≤
+    (12 * (18 * ε + 28 / ↑D + 8 * ↑M / ↑D) + 22 * (24 * ε + 24 * ↑M / Real.log ↑D)) * ↑(Fintype.card V)
+V6.Asym.shift {V : Type} [Fintype V] {G : V6.Graph V} {D : ℕ} (h : G.Critical D) :
+  ∑ x, V6.Asym.D' G D x ^ 2 ≤ ∑ x, V6.Weights.Dc (G.p D x) ^ 2 + 6 / ↑D * ↑(Fintype.card V)
+V6.Asym.front_upper {V : Type} [Fintype V] {G : V6.Graph V} {D : ℕ} (h : G.Critical D) (P Y : V → ℝ) :
+  V6.Asym.front G D P Y ≤
+    ∑ x, V6.Weights.W (G.p D x) ^ 2 + ∑ x, V6.Weights.Dc (G.p D x) ^ 2 + 6 / ↑D * ↑(Fintype.card V)
+V6.Color.fan {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {n : ℕ} {f : Fin (n + 1) → V}
+  (b : P.blocked x y) (hn : x ≠ y) (hb : ¬P.adj x y) (hd : ∀ (v : V), P.deg x y v ≤ D) (h : P.IsFan x y f) :
+  (∀ (a : Fin (n + 1)), Disjoint (P.missing y) (P.missing (f a))) ∧
+    (∀ (a b : Fin (n + 1)), a ≠ b → Disjoint (P.missing (f a)) (P.missing (f b))) ∧
+      D - P.deg x y x + 1 ≤ (P.fullOthers x y).card
+V6.Color.adjacency {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} (b : P.blocked x y) (hn : x ≠ y)
+  (hb : ¬P.adj x y) (hd : ∀ (v : V), P.deg x y v ≤ D) : D - P.deg x y x + 1 ≤ (P.fullOthers x y).card
+V6.Color.lemma_2_2.{u_1} {V : Type} [Fintype V] {Δ : ℕ} {P : V6.Color V Δ} {x y : V} {R : Type u_1} (h : P.Blank x y)
+  (I : Finset (Fin Δ)) (hin : ∀ i ∈ I, P.miss x i) (hI : 2 ≤ I.card) (ξ : P.Outside x)
+  (r : V6.Loss.Tests (P.Space x y) { x // x ∈ I } V R) (H : P.Space x y → ℝ)
+  (cap : V6.Loss.Capacity (V6.Color.trial h I hin ξ) r H) :
+  (V6.Loss.mean fun Q => V6.Loss.pairMean (V6.Loss.losses (V6.Color.trial h I hin ξ) r Q)) ≤
+    V6.Loss.mean fun Q =>
+      H Q *
+        (1 -
+          ∑ t,
+            V6.Loss.d { x // x ∈ I } * V6.Loss.freq (fun i => (↑Q).record x ↑i ↑ξ) t *
+                (V6.Loss.d { x // x ∈ I } * V6.Loss.freq (fun i => (↑Q).record x ↑i ↑ξ) t - 1) /
+              V6.Loss.norm { x // x ∈ I })
+V6.Color.lemma_2_2_sum.{u_1} {V : Type} [Fintype V] {Δ : ℕ} {P : V6.Color V Δ} {x y : V} {R : Type u_1}
+  (h : P.Blank x y) (I : Finset (Fin Δ)) (hin : ∀ i ∈ I, P.miss x i) (hI : 2 ≤ I.card)
+  (r : P.Outside x → V6.Loss.Tests (P.Space x y) { x // x ∈ I } V R) (H : P.Space x y → ℝ)
+  (cap : ∀ (ξ : P.Outside x), V6.Loss.Capacity (V6.Color.trial h I hin ξ) (r ξ) H) :
+  (∑ ξ, V6.Loss.mean fun Q => V6.Loss.pairMean (V6.Loss.losses (V6.Color.trial h I hin ξ) (r ξ) Q)) ≤
+    V6.Loss.mean fun Q => H Q * (↑(Δ - Fintype.card (P.Inside x)) - V6.Loss.C fun ξ i => (↑Q).record x ↑i ↑ξ)
+V6.Loss.uniform_subset_C.{u_1, u_2, u_3} {A : Type u_1} {X : Type u_2} {T : Type u_3} [Fintype A] [DecidableEq A]
+  {m : ℕ} [Fintype X] [Fintype T] [DecidableEq T] (h₂ : 2 ≤ m) (hm : m ≤ Fintype.card A) (a : X → A → Option T) :
+  (∑ s ∈ Finset.powersetCard m Finset.univ, V6.Loss.C fun ξ i => a ξ ↑i) / ↑(Finset.powersetCard m Finset.univ).card =
+    V6.Loss.C a
+V6.Color.failure {V : Type} {D : ℕ} {P : V6.Color V D} {x y z : V} {a η : Fin D} {F : Finset (Fin D)} [Fintype V]
+  (h : P.Blank x y) (he : P.edge y z a) (hη : P.miss y η) (hF : η ∉ F) (hyp : P.miss x a ∨ ¬P.Free x z a η F) :
+  P.sees z η ∧
+    ∀ (ξ : Fin D),
+      P.miss z ξ → ξ ∉ F → ξ ∈ P.outside x η ∧ ∀ (i : Fin D), P.miss x i → i ∉ F → i ≠ a → P.record x i ξ = some z
+V6.Color.marks_bound {V : Type} {D : ℕ} {P : V6.Color V D} {x y : V} {η : Fin D} [Fintype V] (h : P.Blank x y)
+  (hη : P.miss y η) : ∑ z ∈ P.marks x y, (D - P.deg x y z) ≤ (P.outside x η).card
+V6.Color.free_move {V : Type} {D : ℕ} {P : V6.Color V D} {x y z v : V} {a η : Fin D} {F : Finset (Fin D)}
+  (h : P.Blank x y) (ha : P.edge y z a) (hv : P.edge x v a) (my : P.miss y η) (fa : a ∉ F) (fe : η ∉ F)
+  (hf : P.Free x z a η F) : P.Tiny x y v F
+V6.mixed.{u_1} {R : Type u_1} (X : Finset R) (v H : R → ℝ) (a : R → R → ℝ) (hv : ∀ x ∈ X, 0 < v x)
+  (hH : ∀ x ∈ X, 0 ≤ H x) (ha : ∀ x ∈ X, ∀ t ∈ X, max (1 - max (v t / v x - 1) 0 ^ 2) 0 ≤ a x t) :
+  (∑ x ∈ X, v x * H x) ^ 2 ≤ ∑ x ∈ X, v x ^ 2 * H x * ∑ t ∈ X, a x t * H t
+V6.weightedM.{u_1} {R : Type u_1} (X : Finset R) (μ M : R → ℝ) (Tℓ : ℝ) (hM : ∀ x ∈ X, 0 ≤ M x)
+  (hmass : ∑ x ∈ X, M x ≤ Tℓ) : (∑ x ∈ X, μ x * M x) ^ 2 ≤ Tℓ * ∑ x ∈ X, μ x ^ 2 * M x
+V6.Row.lemma_3_1 {V : Type} [Fintype V] {D : ℕ} {K : Finset (Fin D)} {L : V6.Row.Sites V} {P : V6.Color V D}
+  {e a b c d : Fin D} {T U : Finset (Fin D)} (blank : ¬P.adj L.x L.y) (ke : e ∈ K) (ka : a ∈ K) (kb : b ∈ K)
+  (kc : c ∈ K) (kd : d ∈ K) (only : ∀ i ∈ K, i ≠ e → P.miss L.x i) (my : P.miss L.y e) (ea : P.edge L.y L.z a)
+  (eb : P.edge L.z L.w b) (ec : P.edge L.w L.t c) (ed : P.edge L.w L.u d) (hT : T ⊆ K ∩ P.missing L.t)
+  (hU : U ⊆ K ∩ P.missing L.u) (ct : T.card = 2) (cu : U.card = 2) (hd : Disjoint T U) : V6.Row.Completes K P L.x L.y
+V6.Row.second_open {V : Type} {D : ℕ} {P : V6.Color V D} {x z w t : V} {b i j : Fin D} (hw : P.edge w t i)
+  (survived : (P.sweep x j b).miss t b) (ij : i ≠ j) (bi : b ≠ i) (notyet : (P.sweep x j b).edge z w b)
+  (hit : ¬((P.sweep x j b).sweep x i b).edge z w b) :
+  let R := (P.sweep x j b).sweep x i b;
+  R.edge w t b ∧ R.edge z w i ∧ R.miss t i ∧ ¬R.link i b x t
+V6.Row.row_move {V : Type} [Fintype V] {D : ℕ} {F : Finset (Fin D)} {L : V6.Row.Sites V} {P Q B C : V6.Color V D}
+  {a b c d e : Fin D} {T U I₀ I₁ I₂ O₀ O₁ O₂ : Finset (Fin D)} (blank : P.Blank L.x L.y) (ha : a ∉ F) (he : e ∉ F)
+  (my : P.miss L.y e) (opening : V6.Row.Stage P B L.x (P.missing L.x) F I₀ O₀ 2 3)
+  (first : V6.Row.Stage B C L.x (P.missing L.x) F I₁ O₁ 3 3) (second : V6.Row.Stage C Q L.x (P.missing L.x) F I₂ O₂ 3 3)
+  (r : V6.Row.Ready (insert e (insert a (I₀ ∪ I₁ ∪ I₂))) Q L a b c d e T U) :
+  ¬P.miss L.x a ∧ ∃ v, P.edge L.x v a ∧ V6.Row.Limited P L.x L.y v F
+V6.Arms.lemma_3_3 {V : Type} [Fintype V] {D : ℕ} : V6.Arms.ForkRule V D
+V6.Five.lemma_3_4 {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y z : V} {e a : Fin D}
+  (crit : G.Critical D) (large : 34 ≤ D) (small : 3 * G.deg x < D) (frame : V6.Graph.Chain.Frame G P x y)
+  (my : P.miss y e) (ea : P.edge y z a) (ma : P.miss x a) : (V6.Five.paths G P (insert e (P.missing x)) x y z).card ≤ 5
+V6.LCount.lemma_3_5 {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {T : Finset V} {π : V → V → V6.Color V D}
+  (h : G.Critical D) (hl : 34 ≤ D) (small : ∀ x ∈ T, 3 * G.deg x < D) (p : V6.LowSquare.Realizes G T π) (c : ℝ) :
+  ∑ z, V6.LowSquare.K₀ G T π c z ^ 2 ≤
+      c ^ 2 * ∑ x ∈ T, V6.LowSquare.f G D x * V6.LowSquare.g G D x * V6.LowTail.L (↑(G.deg x) / ↑D) ↑D ∧
+    ∑ z, V6.LowSquare.K₀ G T π c z ^ 2 ≤
+      c ^ 2 * ∑ x ∈ T, V6.LowSquare.f G D x * V6.LowSquare.g G D x * (V6.LowTail.Lstar (↑(G.deg x) / ↑D) + 1600 / √↑D)
+V6.LCount.lowrow {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D} {T : Finset V}
+  (h : V6.LCount.Setup G P x y e) (nx : x ∉ T) (small : ∀ t ∈ T, 3 * G.deg t < D) :
+  V6.LCount.massRow G P x y T ≤ V6.LowTail.L (↑(G.deg x) / ↑D) ↑D ∧
+    V6.LCount.massRow G P x y T ≤ V6.LowTail.Lstar (↑(G.deg x) / ↑D) + 1600 / √↑D
+V6.Five.low11 {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D}
+  (h : G.Critical D) (large : 34 ≤ D) (hx : 3 * G.deg x < D) (f : V6.Graph.Chain.Frame G P x y) (my : P.miss y e) :
+  ∑ z ∈ P.marks x y, (V6.Five.type11 G P x z e).card ≤ 5 * (D - G.deg x + 1)
+V6.DCount.lemma_4_1 {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D}
+  (h : G.Critical D) (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e) (root : 12 ≤ G.p D x) (w : V → ℝ) (M : ℝ)
+  (pos : ∀ (t : V), 0 ≤ w t) (ub : ∀ (t : V), w t ≤ M) (cost : ∀ (t : V), w t ≤ ↑(G.p D t - 2)) :
+  ((1 / ↑D) ^ 2 * V6.Loss.mean fun Q => V6.DCount.through G w (V6.DCount.longV (↑Q) x y e)) ≤
+    V6.DCount.DCost D (G.deg x) (P.missing x).card (V6.DCount.destRate P x y e) (w x) M
+V6.DCount.DCost_uniform (D d m n : ℕ) (q : ℝ) :
+  V6.DCount.DCost D d (m + 1) q (V6.Uniform.weight (↑D) (V6.Uniform.lam m (↑d / ↑D)) m)
+      (V6.Uniform.weight (↑D) (V6.Uniform.lam m (↑d / ↑D)) n) =
+    V6.Uniform.Dw (↑D) m n (↑d / ↑D) q
+V6.DCount.lemma_4_2 {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {x : V} (h : G.Critical D) (hd : 36 ≤ D)
+  (root : 3 ≤ G.p D x) (b : V → ℝ) (pos : ∀ (t : V), 0 ≤ b t) (ub : ∀ (t : V), b t ≤ 9)
+  (cap : ∀ (t : V), b t ≤ ↑(G.p D t - 2)) : V6.DCount.T2 G D b x ≤ V6.ShortCost.E ↑D ↑(G.p D x)
+V6.DCount.short_bound {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D}
+  (h : G.Critical D) (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e) (hd : 36 ≤ D) (root : 3 ≤ G.p D x) (b : V → ℝ)
+  (pos : ∀ (t : V), 0 ≤ b t) (ub : ∀ (t : V), b t ≤ 9) (cap : ∀ (t : V), b t ≤ ↑(G.p D t - 2))
+  (maxi : ∀ v ∈ G.N x, ∑ t ∈ G.N v, b t ≤ ∑ t ∈ G.N y, b t) : V6.DCount.T2 G D b x ≤ V6.ShortCost.E ↑D ↑(D - G.deg x)
+V6.DCount.lemma_4_3 {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D}
+  (h : G.Critical D) (hd : 36 ≤ D) (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e) (hx : 12 ≤ G.p D x) {α β : ℝ}
+  (ha : α ≤ 2 / 3) (hb : 1 / 4 ≤ β) (hb' : β ≤ 1 - 5 * (1 / ↑D)) (l : V → ℝ) (pos : ∀ (t : V), 0 ≤ l t)
+  (ub : ∀ (t : V), l t ≤ α * ↑D - 11) (cap : ∀ (t : V), l t ≤ ↑(G.p D t - 11)) :
+  let s := ↑(G.deg x) / ↑D;
+  let m := G.p D x;
+  let t := 1 / ↑m;
+  let q := V6.DCount.destRate P x y e;
+  V6.DCount.Initial.failureCost G P x y e l β ≤ V6.Uniform.X m s t q α ↑(V6.Uniform.T₂ (m - 1)) + β * (s - q - 1 / ↑D) ∧
+    (s ≤ 1 / 3 → V6.DCount.Initial.markCost G P x y (V6.DCount.Initial.markWeight G D) ≤ V6.Uniform.JM m s t)
+V6.DCount.lemma_4_3_marks {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D}
+  (h : G.Critical D) (hd : 36 ≤ D) (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e) (hs : ↑(G.deg x) / ↑D ≤ 1 / 3) :
+  V6.DCount.Initial.markCost G P x y (V6.DCount.Initial.markWeight G D) ≤
+    V6.Uniform.JM (G.p D x) (↑(G.deg x) / ↑D) (1 / ↑(G.p D x))
+V6.DCount.lemma_4_3_weights {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D}
+  (h : G.Critical D) (hd : 36 ≤ D) (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e) (hx : 12 ≤ G.p D x) :
+  let s := ↑(G.deg x) / ↑D;
+  let m := G.p D x;
+  let t := 1 / ↑m;
+  let q := V6.DCount.destRate P x y e;
+  let b := 4 / 11 / V6.Uniform.v s;
+  V6.DCount.Initial.failureCost G P x y e (V6.DCount.Initial.failureWeight G D x) b ≤
+    V6.Uniform.X m s t q (V6.Uniform.cap s) ↑(V6.Uniform.T₂ (m - 1)) + b * (s - q - 1 / ↑D)
+V6.DCount.nstar_bound {V : Type} [Fintype V] {D n k j : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D}
+  {d₀ b₀ : ℝ} (h : G.Critical D) (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e) (hD : 36 ≤ D)
+  (hk : (P.missing x).card = k) (hj : j = 1 ∨ j = 2) (eq : k = n + j) (hn : 11 ≤ n) (hd : 0 < d₀) (hu : d₀ ≤ 1)
+  (S : P.Space x y → Finset V) (W : P.Space x y → V → Finset (Fin D)) (a : P.Space x y → V → Fin D)
+  (size : (V6.Loss.mean fun Q => ↑(S Q).card) = b₀ * d₀ * ↑D) (cap : ∀ (Q : P.Space x y), ↑(S Q).card ≤ d₀ * ↑D)
+  (ha : ∀ (Q : P.Space x y), ∀ z ∈ S Q, n ≤ (V6.DCount.Dispatch.choices (↑Q) x (W Q z) (a Q z) e).card) :
+  (V6.Loss.mean fun Q => ∑ z ∈ S Q, ↑(V6.DCount.Initial.triples (↑Q) x y z (W Q z) (a Q z) e).card) / (d₀ * ↑D ^ 3) ≤
+    V6.DCount.FiniteCost j k D n d₀ b₀ (G.deg x) -
+      V6.DCount.Saving.f D * ((V6.Loss.mean fun Q => ↑(V6.DCount.Saving.R (↑Q) x e (S Q) n).card) / ↑D) / d₀
+V6.DCount.Late.post_bound {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D}
+  (h : G.Critical D) (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e) (hk : 2 ≤ (P.missing x).card) (hD : 36 ≤ D) :
+  (V6.Loss.mean fun Q =>
+      V6.DCount.Dispatch.fullCost (P.missing x) (P.outside x e) (V6.DCount.Dispatch.openCost (↑Q) x e)) ≤
+    (↑D - 2) * (↑D - 3) *
+      V6.Loss.mean fun Q => ↑(P.outside x e).card - ↑D * V6.DCount.Saving.B (↑Q) x e (P.missing x).card
+V6.DCount.Dispatch.triples_saving {V : Type} [Fintype V] {D : ℕ} (P : V6.Color V D) (x y : V) (e : Fin D) (n : ℕ)
+  (W : V → Finset (Fin D)) (a : V → Fin D) (S : Finset V)
+  (hA : ∀ z ∈ S, n ≤ (V6.DCount.Dispatch.choices P x (W z) (a z) e).card) (hn : 11 ≤ n) :
+  ∑ z ∈ S, ↑(V6.DCount.Initial.triples P x y z (W z) (a z) e).card ≤
+    ↑S.card * V6.DCount.Saving.omega (P.missing x).card n * V6.DCount.Dispatch.tableCost P x e +
+          ∑ c ∈ P.outside x e,
+            ∑ t, V6.DCount.Initial.multiplicity P x y e W a S c t * V6.DCount.Saving.loss n (V6.DCount.N P x c t) +
+        ↑S.card *
+          (V6.Escape.F1 n * ↑(P.missing x).card * ↑(P.outside x e).card +
+            V6.Escape.F2 n * ↑(P.outside x e).card * (↑(P.outside x e).card - 1)) +
+      ∑ z ∈ S, V6.DCount.Dispatch.lateCost P x z e (V6.DCount.Dispatch.choices P x (W z) (a z) e) (P.outside x e)
+V6.DCount.freegap_graph {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {e : Fin D} {W : V → Finset (Fin D)}
+  {G : V6.Graph V} (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e) (hk : 13 ≤ (P.missing x).card)
+  (hw : ∀ z ∈ V6.DCount.Z P x y e, V6.DCount.FailsAt P x y e z (W z)) {β : ℝ} (hb : 1 / 4 ≤ β) :
+  ∑ z ∈ V6.DCount.Z P x y e, (β * ↑(G.p D z) + ↑(W z \ P.missing z).card / 4) ≤
+    β * ↑(V6.DCount.Saving.R P x e (V6.DCount.Z P x y e) ((P.missing x).card - 2)).card +
+      (β + 1 / 4) * ↑(V6.DCount.Z P x y e \ P.marks x y).card
+V6.DCount.R_marks_p {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {e : Fin D} {G : V6.Graph V}
+  (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e) (hk : 13 ≤ (P.missing x).card) {n : ℕ}
+  (hn : (P.missing x).card - 2 ≤ n) (ht : n ≤ (P.missing x).card - 1) :
+  (V6.DCount.Saving.R P x e (P.marks x y) n).card = ∑ z ∈ P.marks x y, G.p D z
+V6.Row.Retain.row_choice {V : Type} {D : ℕ} {P : V6.Color V D} {x y z w : V} {F : Finset (Fin D)} {a e β : Fin D}
+  [Fintype V] (r : V6.Row.Retain.Base P x y z w a e β F) (hk : 13 ≤ (P.missing x).card) :
+  ∃ Q, V6.Row.Retain.Selected P x y z w a e β F Q
+V6.Row.Retain.Terminal.tests {V : Type} {D : ℕ} {P : V6.Color V D} {x y z w t : V} {F : Finset (Fin D)}
+  {a e β g : Fin D} [Fintype V] (t₀ : V6.Row.Retain.Terminal P x y z w t F g) (r : V6.Row.Retain.Base P x y z w a e β F)
+  (n : g ∉ V6.Row.Retain.retained P x y z w a e β F) :
+  ∃ B I O,
+    V6.Row.Retain.Admit P B x y z w a e F I O ∧
+      V6.Row.Retain.Padded P B x e β I O ∧
+        g ∉ I ∪ O ∧ (P.missing t).card - 11 ≤ (V6.Row.Retain.nonflex P x w t F I O a e g).card
+V6.Row.Retain.special_weight {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {F : Finset (Fin D)}
+  {a e : Fin D} {G : V6.Graph V} {j : ℕ} (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e)
+  (hw : V6.Row.UniformWitness P x y a e F) (hj : j = 2 ∨ j = 1 ∧ P.miss x a) (hk : 13 ≤ (P.missing x).card) (z : V)
+  (b : V → ℝ) (hb : ∀ (t : V), b t ≤ ↑(G.p D t - 11)) :
+  ∑ p ∈ V6.Row.Retain.specialEdges P x y z a e F, b p.2 ≤
+    2 * ↑(P.missing x).card * (↑(G.deg x) / ↑D) * ↑D / (↑(P.missing x).card - ↑j - 6)
+V6.Escape.both_choices.{u_1, u_2} {T : Type u_1} {A : Type u_2} {U : Finset T} {M : Finset A} {n : ℕ} (B : T → Finset A)
+  (L : A → Finset T) (hb : ∀ t ∈ U, (B t).card ≤ 6) (hM : n ≤ M.card) (hn : 11 ≤ n) (hearly : ∀ i ∈ M, (L i).card ≤ 2)
+  (hfinal : ∀ i ∈ M, ∀ j ∈ M.erase i, (V6.Escape.legal (V6.Escape.legal U B i \ L i) B j).card ≤ 1) :
+  U.card ≤ V6.Escape.T2 n ∧ ∀ i ∈ M, (V6.Escape.legal U B i \ L i).card ≤ V6.Escape.T1 n
+V6.Escape.outside_cost.{u_1, u_2} {T : Type u_1} {A : Type u_2} {U : Finset T} {M : Finset A} {n : ℕ} (B : T → Finset A)
+  (L : A → Finset T) (hb : ∀ t ∈ U, (B t).card ≤ 6) (hM : n ≤ M.card) (hn : 11 ≤ n) (hearly : ∀ i ∈ M, (L i).card ≤ 2)
+  (hfinal : ∀ i ∈ M, ∀ j ∈ M.erase i, (V6.Escape.legal (V6.Escape.legal U B i \ L i) B j).card ≤ 1) :
+  V6.Escape.bill U M B + (∑ i ∈ M, V6.Escape.bill (V6.Escape.legal U B i \ L i) (M.erase i) B) / ↑M.card ≤
+    V6.Escape.F2 n
+V6.Escape.mixed_cost {n : ℕ} {p q X Y : ℝ} (hn : 11 ≤ n) (hp : p ≤ 6 * ↑(V6.Escape.T1 n) / (↑n - 1))
+  (hq : q ≤ 6 * ↑(V6.Escape.T1 n) / (↑n - 1)) (hX : X ≤ 1) (hY : Y ≤ (↑n - 1) / (↑n - 3) * X) :
+  p + q + (Y - X) ≤ V6.Escape.F1 n
+V6.DCount.Saving.B_identity {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {e : Fin D} (h : P.Blank x y)
+  (he : P.miss y e) (hk : 2 ≤ (P.missing x).card) :
+  V6.DCount.Saving.B P x e (P.missing x).card = (V6.Loss.C (P.pathRecord x (P.missing x)) - 1) / ↑D
+V6.DCount.Saving.first_loss {V : Type} [Fintype V] {D k n j : ℕ} {P : V6.Color V D} {x : V} {d₀ : ℝ}
+  (size : (P.missing x).card = k) (hj : j = 1 ∨ j = 2) (eq : k = n + j) (hn : 17 ≤ n) (e : Fin D) (S : Finset V)
+  (hD : 36 ≤ D) (hd : 0 < d₀) (w : Fin D → V → ℝ) (lo : ∀ c ∈ P.outside x e, ∀ (t : V), 0 ≤ w c t)
+  (hi : ∀ c ∈ P.outside x e, ∀ (t : V), w c t ≤ d₀ * ↑D * (↑D - 12)) :
+  (∑ c ∈ P.outside x e, ∑ t, w c t * V6.DCount.Saving.loss n (V6.DCount.N P x c t)) / (d₀ * ↑D ^ 3) ≤
+    (V6.DCount.Saving.sigma n * ∑ c ∈ P.outside x e, ∑ t, w c t) / (d₀ * ↑D ^ 3) +
+        2 * V6.DCount.Saving.omega k n * V6.DCount.Saving.f D * V6.DCount.Saving.B P x e k -
+      V6.DCount.Saving.f D * ↑(V6.DCount.Saving.R P x e S n).card / ↑D
+V6.DCount.Saving.net {k n j D : ℕ} {d₀ R₀ B₀ I ε r N : ℝ} (hj : j = 1 ∨ j = 2) (eq : k = n + j) (hn : 17 ≤ n)
+  (hD : 36 ≤ D) (hd : 0 < d₀) (hu : d₀ ≤ 1) (hp : 0 ≤ B₀) (hs : R₀ ≤ V6.DCount.Saving.omega k n * B₀)
+  (cost :
+    N ≤
+      I - V6.DCount.Saving.omega' k n * V6.DCount.Saving.f D * B₀ / d₀ + ε +
+          V6.DCount.Saving.omega k n * (1 - 2 / ↑D) * (r - B₀) +
+        (V6.DCount.Saving.sigma n * N + 2 * V6.DCount.Saving.omega k n * V6.DCount.Saving.f D * B₀ -
+          V6.DCount.Saving.f D * R₀)) :
+  (1 - V6.DCount.Saving.sigma n) * N ≤
+    I + ε + V6.DCount.Saving.omega k n * (1 - 2 / ↑D) * r - V6.DCount.Saving.f D * R₀ / d₀
+V6.DCount.Initial.raw {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y z : V} {e a : Fin D}
+  {F : Finset (Fin D)} {j : ℕ} {l : V → ℝ} {B : ℝ} (h : G.Critical D) (hd : 12 ≤ D) (f : V6.Graph.Chain.Frame G P x y)
+  (he : P.miss y e) (ea : P.edge y z a) (r : V6.Row.UniformWitness P x y a e F) (hj : j = 2 ∨ j = 1 ∧ P.miss x a)
+  (hk : 13 ≤ (P.missing x).card) (pos : ∀ (t : V), 0 ≤ l t) (ub : ∀ (t : V), l t ≤ B)
+  (cap : ∀ (t : V), l t ≤ ↑(G.p D t - 11)) :
+  ∑ w ∈ G.N z, ∑ t ∈ G.N w, l t ≤
+    ↑(V6.DCount.Initial.triples P x y z F a e).card + (↑D + 1 + ↑(P.outside x e).card) * B + ↑(G.deg x) * l x +
+            ↑D * ↑(G.p D z) +
+          ↑D * (↑F.card * B) +
+        ↑(F \ P.missing z).card * ((↑D - 12) ^ 2 / 4) +
+      2 * ↑(P.missing x).card * (↑(G.deg x) / ↑D) * ↑D / (↑(P.missing x).card - ↑j - 6)
+V6.DCount.Initial.recover {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y z : V} {e a : Fin D}
+  {F : Finset (Fin D)} (R : Finset V) (C : V → Finset V) :
+  ∑ w ∈ R, ∑ t ∈ C w, (V6.DCount.Initial.events P x y z w t F a e).card ≤ (V6.DCount.Initial.triples P x y z F a e).card
+V6.DCount.Initial.initial_tests {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y z w t : V}
+  {e a : Fin D} {F : Finset (Fin D)} (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e) (ea : P.edge y z a)
+  (hw : w ∈ G.N z) (ht : t ∈ V6.DCount.Initial.cells G P x y z w a e F) (init : w = x ∨ w = y ∨ t = y) :
+  ∃ g, P.edge w t g ∧ g ∉ V6.Row.Retain.protectedSet F a e ∧ ∀ (d : Fin D), V6.Row.Retain.Blocked P x w t F a e g d ∅
+V6.DCount.Initial.allow_sum {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y z : V} {e a : Fin D}
+  {F : Finset (Fin D)} (h : G.Critical D) (f : V6.Graph.Chain.Frame G P x y) (_he : P.miss y e) (ea : P.edge y z a)
+  (hw : V6.Row.UniformWitness P x y a e F) (B : ℝ) (hB : 0 ≤ B) :
+  (∑ w ∈ V6.DCount.Initial.rows G P z F, ↑(V6.DCount.Initial.allow P x y z w e) * B +
+      if x ∈ V6.DCount.Initial.rows G P z F then 3 * B else 0) ≤
+    (↑D + 1 + ↑(P.outside x e).card) * B
+V6.DCount.Initial.exclusions {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y : V} {l : V → ℝ}
+  {B : ℝ} (h : G.Critical D) (hd : 12 ≤ D) (f : V6.Graph.Chain.Frame G P x y) (pos : ∀ (t : V), 0 ≤ l t)
+  (ub : ∀ (t : V), l t ≤ B) (cap : ∀ (t : V), l t ≤ max (↑(G.p D t) - 11) 0) (z : V) (a e : Fin D)
+  (F : Finset (Fin D)) :
+  ∑ w ∈ G.N z, ∑ t ∈ G.N w, l t ≤
+    (V6.DCount.Initial.remain G P x y z a e F l + ↑(G.deg x) * l x + ↑D * ↑(G.p D z) + ↑D * (↑F.card * B) +
+        if x ∈ V6.DCount.Initial.rows G P z F then 3 * B else 0) +
+      ↑(F \ P.missing z).card * ((↑D - 12) ^ 2 / 4)
+V6.DCount.Direct.direct_actual {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x : V} {A : Finset (Fin D)}
+  (sub : A ⊆ P.missing x) (ha : 2 ≤ A.card) (e : Fin D) :
+  V6.DCount.Direct.cost P x A (P.outside x e) ≤
+    2 * ↑(P.missing x).card * ↑(P.outside x e).card + 3 * ↑(P.outside x e).card * (↑(P.outside x e).card - 1)
+V6.DCount.Direct.direct_mean {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D}
+  {d₀ b₀ : ℝ} (h : G.Critical D) (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e) (S : P.Space x y → Finset V)
+  (hd : 0 < d₀) (size : (V6.Loss.mean fun Q => ↑(S Q).card) = b₀ * d₀ * ↑D) (A : P.Space x y → V → Finset (Fin D))
+  (sub : ∀ (Q : P.Space x y), ∀ z ∈ S Q, A Q z ⊆ P.missing x) (ha : ∀ (Q : P.Space x y), ∀ z ∈ S Q, 2 ≤ (A Q z).card) :
+  let s := ↑(G.deg x) / ↑D;
+  let u := 1 / ↑D;
+  (V6.Loss.mean fun Q => ∑ z ∈ S Q, V6.DCount.Direct.cost (↑Q) x (A Q z) (P.outside x e)) / (d₀ * ↑D ^ 3) ≤
+    (s - 2 * u) * b₀ * (2 * (↑(P.missing x).card * u) + 3 * (s - 3 * u))
+V6.Row.Retain.Selected.loss_test {V : Type} {D : ℕ} {P : V6.Color V D} {x y z w t : V} {F Q S : Finset (Fin D)}
+  {a e β g d i : Fin D} (s : V6.Row.Retain.Selected P x y z w a e β F Q) (r : V6.Row.Retain.Base P x y z w a e β F)
+  (t₀ : V6.Row.Retain.Terminal P x y z w t F g) (hg : g ∈ V6.Row.Retain.retained P x y z w a e β F) (ng : g ∉ Q)
+  (test : V6.Row.Test P x w t (V6.Row.Retain.restrictions F Q a e β) {a, e} g d i S) :
+  g ∈ P.missing x ∧ S = {g, i} ∧ V6.Row.Retain.UnpaidLoss (V6.Row.convert P x d i) x z w t β g i ∨
+    g ∉ P.missing x ∧
+      ∃ j ∈ P.missing x,
+        j ∉ V6.Row.Retain.restrictions F Q a e β ∧
+          j ≠ i ∧ S = {i, j} ∧ V6.Row.Retain.UnpaidLoss (V6.Row.finish P x d i g j) x z w t β i j
+V6.DCount.Initial.cost_Z {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D}
+  {α β : ℝ} {W : V → Finset (Fin D)} {l : V → ℝ} (h : G.Critical D) (hd : 12 ≤ D) (f : V6.Graph.Chain.Frame G P x y)
+  (he : P.miss y e) (hk : 13 ≤ (P.missing x).card) (hw : ∀ z ∈ V6.DCount.Z P x y e, V6.DCount.FailsAt P x y e z (W z))
+  (hb : 1 / 4 ≤ β) (pos : ∀ (t : V), 0 ≤ l t) (ub : ∀ (t : V), l t ≤ α * ↑D - 11)
+  (cap : ∀ (t : V), l t ≤ ↑(G.p D t - 11)) (hl : l x ≤ min (1 - ↑(G.deg x) / ↑D) (2 / 3) * ↑D - 11) :
+  ∑ z ∈ V6.DCount.Z P x y e, (V6.DCount.T2 G D l z + β * ↑(G.p D z)) ≤
+    (∑ z ∈ V6.DCount.Z P x y e, V6.DCount.Initial.tripleCount P x y e W z) / ↑D ^ 2 +
+            ↑(V6.DCount.Z P x y e).card * V6.DCount.Initial.A D (G.deg x) (P.missing x).card 2 α +
+          ↑(P.outside x e).card / ↑D +
+        (2 * (α - 10 * (1 / ↑D)) + 1 / 4 + β) * ↑(V6.DCount.Z P x y e \ P.marks x y).card +
+      β * ↑(V6.DCount.Saving.R P x e (V6.DCount.Z P x y e) ((P.missing x).card - 2)).card
+V6.DCount.Initial.cost_marks {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D}
+  {α : ℝ} {l : V → ℝ} (h : G.Critical D) (hd : 12 ≤ D) (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e)
+  (hk : 13 ≤ (P.missing x).card) (pos : ∀ (t : V), 0 ≤ l t) (ub : ∀ (t : V), l t ≤ α * ↑D - 11)
+  (cap : ∀ (t : V), l t ≤ ↑(G.p D t - 11)) (hl : l x ≤ min (1 - ↑(G.deg x) / ↑D) (2 / 3) * ↑D - 11) :
+  ∑ z ∈ P.marks x y, (V6.DCount.T2 G D l z + ↑(G.p D z) / 4) ≤
+    (∑ z ∈ P.marks x y, V6.DCount.Initial.tripleCount P x y e (fun x => ∅) z) / ↑D ^ 2 +
+          ↑(P.missing x).card * V6.DCount.Initial.A D (G.deg x) (P.missing x).card 1 α +
+        ↑(P.outside x e).card / ↑D +
+      ↑(V6.DCount.Saving.R P x e (P.marks x y) ((P.missing x).card - 1)).card / 4
+V6.DCount.Initial.first_actual {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x : V} {j : ℕ} {d₀ : ℝ} {k n : ℕ}
+  (size : (P.missing x).card = k) (hj : j = 1 ∨ j = 2) (eq : k = n + j) (hn : 17 ≤ n) (y : V) (e : Fin D) (S : Finset V)
+  (hD : 36 ≤ D) (hd : 0 < d₀) (hs : ↑S.card ≤ d₀ * ↑D) (W : V → Finset (Fin D)) (A : V → Fin D) :
+  (∑ c ∈ P.outside x e,
+        ∑ t, V6.DCount.Initial.multiplicity P x y e W A S c t * V6.DCount.Saving.loss n (V6.DCount.N P x c t)) /
+      (d₀ * ↑D ^ 3) ≤
+    (V6.DCount.Saving.sigma n * ∑ z ∈ S, ↑(V6.DCount.Initial.triples P x y z (W z) (A z) e).card) / (d₀ * ↑D ^ 3) +
+        2 * V6.DCount.Saving.omega k n * V6.DCount.Saving.f D * V6.DCount.Saving.B P x e k -
+      V6.DCount.Saving.f D * ↑(V6.DCount.Saving.R P x e S n).card / ↑D
+V6.DCount.Initial.expected_Z {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D}
+  {α β : ℝ} {l : V → ℝ} {W : P.Space x y → V → Finset (Fin D)} (h : G.Critical D) (hd : 36 ≤ D)
+  (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e) (hx : 12 ≤ G.p D x)
+  (hw : ∀ (Q : P.Space x y), ∀ z ∈ V6.DCount.Z (↑Q) x y e, V6.DCount.FailsAt (↑Q) x y e z (W Q z)) (ha : α ≤ 2 / 3)
+  (hb : 1 / 4 ≤ β) (pos : ∀ (t : V), 0 ≤ l t) (ub : ∀ (t : V), l t ≤ α * ↑D - 11)
+  (cap : ∀ (t : V), l t ≤ ↑(G.p D t - 11)) :
+  let s := ↑(G.deg x) / ↑D;
+  let m := G.p D x;
+  let t := 1 / ↑m;
+  let q := V6.DCount.destRate P x y e;
+  V6.DCount.Initial.failureCost G P x y e l β ≤
+    V6.Uniform.X m s t q α ↑(V6.Uniform.T₂ (m - 1)) + β * (s - q - 1 / ↑D) +
+      (V6.DCount.Initial.testZ P x y e W + β * V6.DCount.Initial.rateZ P x y e - V6.DCount.Initial.NZ m s t q)
+V6.DCount.Initial.expected_marks {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y : V}
+  {e : Fin D} {l : V → ℝ} (h : G.Critical D) (hd : 36 ≤ D) (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e)
+  (hs : ↑(G.deg x) / ↑D ≤ 1 / 3) (pos : ∀ (t : V), 0 ≤ l t) (ub : ∀ (t : V), l t ≤ 2 / 3 * ↑D - 11)
+  (cap : ∀ (t : V), l t ≤ ↑(G.p D t - 11)) :
+  let s := ↑(G.deg x) / ↑D;
+  let m := G.p D x;
+  let t := 1 / ↑m;
+  let H := ↑(P.missing x).card / ↑D;
+  V6.DCount.Initial.markCost G P x y l ≤
+    V6.Uniform.JM m s t +
+      (V6.DCount.Initial.testM P x y e + V6.DCount.Initial.rateM P x y e / (4 * H) - V6.DCount.Initial.NM m s t)
+V6.DCount.Dispatch.triples_bound {V : Type} [Fintype V] {D n : ℕ} {P : V6.Color V D} {x y z : V} {a e : Fin D}
+  {F : Finset (Fin D)} (hA : n ≤ (V6.DCount.Dispatch.choices P x F a e).card) (hn : 11 ≤ n) :
+  ↑(V6.DCount.Initial.triples P x y z F a e).card ≤
+    V6.DCount.Direct.cost P x (V6.DCount.Dispatch.choices P x F a e) (P.outside x e) +
+        (V6.Escape.F1 n * ↑(P.missing x).card * ↑(P.outside x e).card +
+          V6.Escape.F2 n * ↑(P.outside x e).card * (↑(P.outside x e).card - 1)) +
+      V6.DCount.Dispatch.lateCost P x z e (V6.DCount.Dispatch.choices P x F a e) (P.outside x e)
+V6.DCount.Dispatch.table_mean {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {e : Fin D} {G : V6.Graph V}
+  (h : G.Critical D) (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e) (hk : 2 ≤ (P.missing x).card) :
+  (V6.Loss.mean fun Q => V6.DCount.Dispatch.tableCost (↑Q) x e) ≤
+    (↑D - 2) * V6.Loss.mean fun Q => ↑(P.outside x e).card - ↑D * V6.DCount.Saving.B (↑Q) x e (P.missing x).card
+V6.DCount.Late.outside_loss {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} (h : P.Blank x y)
+  (hk : 2 ≤ (P.missing x).card) (e : Fin D) (hD : 0 < D) :
+  (V6.Loss.mean fun Q => ∑ c ∈ P.outside x e, V6.DCount.Late.score (↑Q) x c (P.missing x)) ≤
+    V6.Loss.mean fun Q => ↑(P.outside x e).card - ↑D * V6.DCount.Saving.B (↑Q) x e (P.missing x).card
+V6.DCount.Dispatch.drop_cost {V : Type} [Fintype V] {D k n : ℕ} (P : V6.Color V D) (x : V) (e : Fin D) (S : Finset V)
+  (U : V → Finset (Fin D)) (sub : ∀ z ∈ S, U z ⊆ P.missing x) (size : ∀ z ∈ S, n ≤ (U z).card)
+  (hk : (P.missing x).card = k) (hn : 11 ≤ n) (nk : n ≤ k) (kn : k ≤ n + 2) :
+  ∑ z ∈ S, V6.DCount.Dispatch.lateCost P x z e (U z) (P.outside x e) ≤
+    (↑k - 1) / (↑n - 3) * V6.DCount.Dispatch.fullCost (P.missing x) (P.outside x e) (V6.DCount.Dispatch.openCost P x e)
+V6.Graph.Critical.lemma_4_4 {V : Type} [Fintype V] {Δ : ℕ} {G : V6.Graph V} (hG : G.Critical Δ) (hΔ : 36 ≤ Δ) :
+  V6.Uniform.Bu 0 < 0 ∧
+    ∀ (x : V),
+      let m := G.p Δ x;
+      let s := ↑(G.deg x) / ↑Δ;
+      (12 ≤ m →
+          0 ≤ V6.Uniform.lam m s ∧
+            V6.Uniform.lam m s ≤ 1 ∧
+              0 < V6.Uniform.v s ∧
+                V6.Uniform.v s ≤ 11 / 12 ∧
+                  11 * (1 / ↑Δ) ≤ V6.Uniform.cap s ∧
+                    V6.Uniform.cap s ≤ 2 / 3 ∧
+                      4 / 11 ≤ V6.Uniform.v s * (1 - 5 * (1 / ↑Δ)) ∧
+                        ∀ (y : V),
+                          12 ≤ G.p Δ y →
+                            V6.Uniform.pair s (↑(G.deg y) / ↑Δ) * V6.Uniform.ell (↑Δ) (G.p Δ y) ≤
+                              V6.Uniform.cap s * ↑Δ - 11) ∧
+        (s ≤ 1 / 3 →
+            1 - s ≤
+              2 * (1 / 2) * (29 / 10 - 11 / 12 * V6.Uniform.JM m s (1 / ↑m)) - (1 / 2) ^ 2 * V6.Uniform.L s (1 / ↑m)) ∧
+          ∀ (n : ℕ) (q : ℝ),
+            1 / ↑Δ ≤ q →
+              q ≤ s - 1 / ↑Δ →
+                V6.Uniform.Bu m <
+                  V6.Uniform.bm m s +
+                      V6.Uniform.ell (↑Δ) m *
+                        (V6.Uniform.Pw (↑Δ) m n s q +
+                          V6.Uniform.Q m s (1 / ↑m) q (V6.Uniform.cap s) ↑(V6.Uniform.T₂ (m - 1))) +
+                    max (↑Δ - 3 * (↑Δ * s)) 0 * (1 - s)
+V6.Uniform.X_expansion (m : ℕ) (s t q α : ℝ) (ht : t ≤ 1 / 12) :
+  let u := (1 - s) * t;
+  let r := s - 2 * u;
+  let A₂ := (α - 11 * u) * (1 + r) + s * (V6.Uniform.β s - 11 * u) + α * u + 2 * (1 + t) / (1 - 7 * t) * s * u;
+  V6.Uniform.X m s t q α ↑(V6.Uniform.T₂ (m - 1)) =
+    A₂ * (1 - q) + (2 * (α - 10 * u) + 1 / 4) * (s - q - u) + r * u +
+      V6.Uniform.failureN (V6.Uniform.early m) s t q ↑(V6.Uniform.T₁ (m - 1)) ↑(V6.Uniform.T₂ (m - 1))
+V6.Uniform.JM_expansion (m : ℕ) (s t : ℝ) (hs : s ≤ 1 / 3) (ht : 0 < t) (hu : t ≤ 1 / 24) :
+  let u := (1 - s) * t;
+  let H := (1 - s) * (1 + t);
+  let r := s - 2 * u;
+  let A₁ := (2 / 3 - 11 * u) * (1 + r) + s * (2 / 3 - 11 * u) + 2 / 3 * u + 2 * (1 + t) / (1 - 6 * t) * s * u;
+  V6.Uniform.JM m s t = A₁ + r * u / H + V6.Uniform.markN s t ↑(V6.Uniform.T₂ m)
+V6.Row.claim_5_1 {V : Type} {D : ℕ} {P B : V6.Color V D} {a e b g h d r f s : Fin D} {I O F : Finset (Fin D)}
+  {L : V6.Row.Sites V} [Fintype V] (o : V6.Row.Opened P B L F I O a e b) (ed : V6.Row.RowPair P L I O g h)
+  (hz : V6.Row.UniformWitness P L.x L.y a e F) (dis : V6.Row.Distinct d r f s) (dh : d ≠ h) (fg : f ≠ g)
+  (ft : V6.Row.Flexible P L.x L.w L.t (V6.Row.shield F I O a e) (insert e (insert a I)) g d 4)
+  (et : V6.Row.Extra P B L.x L.w L.t (V6.Row.shield F I O a e) (insert e (insert a I)) g h r 4)
+  (fu : V6.Row.Flexible P L.x L.w L.u (V6.Row.shield F I O a e) (insert e (insert a I)) h f 4)
+  (eu : V6.Row.Extra P B L.x L.w L.u (V6.Row.shield F I O a e) (insert e (insert a I)) h g s 4) : False
+V6.Row.flexible_row {V : Type} {D : ℕ} {P B : V6.Color V D} {a e b g h d r f s : Fin D} {I O F : Finset (Fin D)}
+  {L : V6.Row.Sites V} [Fintype V] {n : ℕ} (o : V6.Row.Opened P B L F I O a e b) (ed : V6.Row.RowPair P L I O g h)
+  (stop : V6.Row.Stops P L.x L.y a e F) (hn : 4 ≤ n) (dis : V6.Row.Distinct d r f s) (dh : d ≠ h) (fg : f ≠ g)
+  (ft : V6.Row.Flexible P L.x L.w L.t (V6.Row.shield F I O a e) (insert e (insert a I)) g d n)
+  (et : V6.Row.Extra P B L.x L.w L.t (V6.Row.shield F I O a e) (insert e (insert a I)) g h r n)
+  (fu : V6.Row.Flexible P L.x L.w L.u (V6.Row.shield F I O a e) (insert e (insert a I)) h f n)
+  (eu : V6.Row.Extra P B L.x L.w L.u (V6.Row.shield F I O a e) (insert e (insert a I)) h g s n) : False
+V6.Color.lemma_6_1_small {V : Type} {Δ : ℕ} {P : V6.Color V Δ} {x y : V} [Fintype V] (h : P.Blank x y) (w : V)
+  (hd : 2 ≤ Δ) : (V6.Loss.mean fun Q => (↑Q).maxMiss (P.smallNbr x y w) hd) ≤ 99 * Real.log ↑Δ ^ 2
+V6.Color.lemma_6_1_mean {V : Type} {Δ : ℕ} {P : V6.Color V Δ} {x y : V} [Fintype V] (h : P.Blank x y) (w : V)
+  (i j : Fin Δ) (hd : 2 ≤ Δ) :
+  (V6.Loss.mean fun Q => |(↑Q).missesOn (P.allNbr x y w) i - (↑Q).missesOn (P.allNbr x y w) j|) ≤ 13 * √↑Δ
+V6.Color.lemma_6_1_tail {V : Type} {Δ : ℕ} {P : V6.Color V Δ} {x y : V} [Fintype V] (h : P.Blank x y) (w : V)
+  (hd : 64 ≤ Δ) : ↑(P.outliers x y (P.allNbr x y w)).card / ↑(Fintype.card (P.Space x y)) ≤ 768 ^ 24 / ↑Δ ^ 6
+V6.Color.lemma_6_2_fixed {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {η : Fin D} {β : ℝ}
+  (h : P.Blank x y) (he : P.miss y η) (j : Finset { x_1 // x_1 ∈ P.missing x } → ℕ) (hd : 2 ≤ D)
+  (ha : 5 ≤ (P.missing x).card) (good : ∑ z ∈ P.allNbr x y y, ↑(D - P.deg x y z) ≤ ↑D * Real.log ↑D) (hi : β ≤ 1) :
+  let A := P.missing x;
+  let Z := fun Q S => (↑Q).failures x y η true A (V6.Color.labels S) (j S);
+  let R := V6.Color.reservations (P.missing x);
+  ∃ W,
+    let tf := (V6.Loss.mean fun Q => (∑ S ∈ R, ↑((↑Q).forcedSet true A (Z Q S) (W Q S)).card) / ↑R.card) / ↑D;
+    (∀ (Q : P.Space x y) (S : Finset { x_1 // x_1 ∈ P.missing x }),
+        (↑Q).Fails x y η true A (V6.Color.labels S) (Z Q S) (W Q S) ∧
+          ∀ z ∈ Z Q S,
+            ∀ (a : Fin D), (↑Q).edge y z a → (↑Q).witness x y z a η true A (V6.Color.labels S) (j S) (W Q S z)) ∧
+      tf ≤ P.linkedRate x y A ∧
+        (V6.Loss.mean fun Q => (∑ S ∈ R, ∑ z ∈ Z Q S, V6.Color.price β (D - P.deg x y z)) / ↑R.card) / ↑D ≤
+          tf + ↑(P.missing x).card * (Real.log ↑D + 13 * √↑D) / ↑D
+V6.Color.lemma_6_2_unbounded {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {η : Fin D} {β : ℝ}
+  (h : P.Blank x y) (he : P.miss y η) (j : ℕ) (hd : P.deg x y x ≤ D) (ha : 2 < (P.missing x).card) (lo : 0 ≤ β)
+  (hi : β ≤ 1) :
+  let A := P.missing x;
+  let Z := fun Q => (↑Q).failures x y η false A A j;
+  ∃ W,
+    let tf := (V6.Loss.mean fun Q => ↑((↑Q).forcedSet false A (Z Q) (W Q)).card) / ↑D;
+    let q := (V6.Loss.mean fun Q => ↑((↑Q).destSet x y (Z Q)).card) / ↑D;
+    let B1 := (V6.Loss.mean fun Q => ↑((↑Q).seen (Z Q) (W Q)).card) / ↑D;
+    (∀ (Q : P.Space x y),
+        (↑Q).Fails x y η false A A (Z Q) (W Q) ∧
+          ∀ z ∈ Z Q, ∀ (a : Fin D), (↑Q).edge y z a → (↑Q).witness x y z a η false A A j (W Q z)) ∧
+      tf ≤ P.linkedRate x y A + 2 / ↑A.card ∧
+        (V6.Loss.mean fun Q => ∑ z ∈ Z Q, V6.Color.price β (D - P.deg x y z)) / ↑D ≤
+            tf + β * (↑(P.deg x y x) / ↑D - q - B1) ∧
+          ∀ (Q : P.Space x y),
+            ∑ z ∈ (↑Q).marks x y, V6.Color.price β (D - (↑Q).deg x y z) ≤ ↑((↑Q).forcedSet false A (Z Q) (W Q)).card
+V6.Color.level_fails {V : Type} {D : ℕ} {P : V6.Color V D} {x y : V} {η : Fin D} {A I : Finset (Fin D)} {fixed : Bool}
+  [Fintype V] (h : P.Blank x y) (ha : A = P.missing x) (hi : I ⊆ A) (hu : fixed = false → I = A) (he : P.miss y η)
+  (j : ℕ) :
+  ∃ W,
+    P.Fails x y η fixed A I (P.failures x y η fixed A I j) W ∧
+      ∀ z ∈ P.failures x y η fixed A I j, ∀ (a : Fin D), P.edge y z a → P.witness x y z a η fixed A I j (W z)
+V6.Color.Fails.endpoints {V : Type} {D : ℕ} {P : V6.Color V D} {x y z : V} {η ξ : Fin D} {I A : Finset (Fin D)}
+  {fixed : Bool} {W : V → Finset (Fin D)} {Z : Finset V} [Fintype V] (h : P.Fails x y η fixed A I Z W) (hz : z ∈ Z)
+  (hc : ξ ∈ P.forcedAt fixed A W z) :
+  ξ ∉ A ∧ ∃ E, (E.card ≤ if fixed = true then 0 else 1) ∧ ∀ i ∈ I, i ∉ E → P.record x i ξ = some z
+V6.Color.Fails.unique {V : Type} {D : ℕ} {P : V6.Color V D} {x y : V} {η : Fin D} {I A : Finset (Fin D)} {fixed : Bool}
+  {W : V → Finset (Fin D)} {Z : Finset V} [Fintype V] (h : P.Fails x y η fixed A I Z W)
+  (sz : (if fixed = true then 0 else 2) < I.card) : (↑Z).PairwiseDisjoint (P.forcedAt fixed A W)
+V6.Color.forced_rate_fixed {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {η : Fin D} {A : Finset (Fin D)}
+  (ha : 5 ≤ A.card) (Z : P.Space x y → Finset { x // x ∈ A } → Finset V)
+  (W : P.Space x y → Finset { x // x ∈ A } → V → Finset (Fin D))
+  (h :
+    ∀ (Q : P.Space x y),
+      ∀ S ∈ Finset.powersetCard (A.card - 3) Finset.univ, (↑Q).Fails x y η true A (V6.Color.labels S) (Z Q S) (W Q S)) :
+  (V6.Loss.mean fun Q =>
+        (∑ S ∈ Finset.powersetCard (A.card - 3) Finset.univ, ↑((↑Q).forcedSet true A (Z Q S) (W Q S)).card) /
+          ↑(Finset.powersetCard (A.card - 3) Finset.univ).card) /
+      ↑D ≤
+    P.linkedRate x y A
+V6.Color.forced_rate_unbounded {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {η : Fin D}
+  {A : Finset (Fin D)} (ha : 2 ≤ A.card) (Z : P.Space x y → Finset V) (W : P.Space x y → V → Finset (Fin D))
+  (h : ∀ (Q : P.Space x y), (↑Q).Fails x y η false A A (Z Q) (W Q)) :
+  (V6.Loss.mean fun Q => ↑((↑Q).forcedSet false A (Z Q) (W Q)).card) / ↑D ≤ P.linkedRate x y A + 2 / ↑A.card
+V6.Color.price_fixed {V : Type} {D : ℕ} {P : V6.Color V D} {x y : V} {η : Fin D} [Fintype V] {β : ℝ} (h : P.Blank x y)
+  (hd : 2 ≤ D) (ha : 4 ≤ (P.missing x).card) (good : ∑ z ∈ P.allNbr x y y, ↑(D - P.deg x y z) ≤ ↑D * Real.log ↑D)
+  (Z : P.Space x y → Finset { x_1 // x_1 ∈ P.missing x } → Finset V)
+  (W : P.Space x y → Finset { x_1 // x_1 ∈ P.missing x } → V → Finset (Fin D))
+  (H :
+    ∀ (Q : P.Space x y),
+      ∀ S ∈ V6.Color.reservations (P.missing x),
+        (↑Q).Fails x y η true (P.missing x) (V6.Color.labels S) (Z Q S) (W Q S))
+  (hi : β ≤ 1) :
+  (V6.Loss.mean fun Q =>
+        (∑ S ∈ V6.Color.reservations (P.missing x), ∑ z ∈ Z Q S, V6.Color.price β (D - P.deg x y z)) /
+          ↑(V6.Color.reservations (P.missing x)).card) /
+      ↑D ≤
+    (V6.Loss.mean fun Q =>
+          (∑ S ∈ V6.Color.reservations (P.missing x), ↑((↑Q).forcedSet true (P.missing x) (Z Q S) (W Q S)).card) /
+            ↑(V6.Color.reservations (P.missing x)).card) /
+        ↑D +
+      ↑(P.missing x).card * (Real.log ↑D + 13 * √↑D) / ↑D
+V6.Color.price_unbounded {V : Type} {D : ℕ} {P : V6.Color V D} {x y : V} {η : Fin D} [Fintype V] {β : ℝ}
+  (hd : P.deg x y x ≤ D) (ha : 2 < (P.missing x).card) (Z : P.Space x y → Finset V)
+  (W : P.Space x y → V → Finset (Fin D))
+  (H : ∀ (Q : P.Space x y), (↑Q).Fails x y η false (P.missing x) (P.missing x) (Z Q) (W Q))
+  (sub : ∀ (Q : P.Space x y), (↑Q).marks x y ⊆ Z Q) (lo : 0 ≤ β) (hi : β ≤ 1) :
+  (V6.Loss.mean fun Q => ∑ z ∈ Z Q, V6.Color.price β (D - P.deg x y z)) / ↑D ≤
+    (V6.Loss.mean fun Q => ↑((↑Q).forcedSet false (P.missing x) (Z Q) (W Q)).card) / ↑D +
+      β *
+        (↑(P.deg x y x) / ↑D - (1 - (V6.Loss.mean fun Q => ↑(Z Q).card) / ↑D) -
+          (V6.Loss.mean fun Q => ↑((↑Q).seen (Z Q) (W Q)).card) / ↑D)
+V6.Color.Fails.marks_only {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {η : Fin D} {A I : Finset (Fin D)}
+  {Z : Finset V} {W : V → Finset (Fin D)} {β : ℝ} (h : P.Fails x y η false A I Z W) (empty : ∀ z ∈ Z, W z = ∅)
+  (hI : 2 < I.card) (lo : 0 ≤ β) (hi : β ≤ 1) :
+  ∑ z ∈ Z, V6.Color.price β (D - P.deg x y z) ≤ ↑(P.forcedSet false A Z W).card
+V6.Color.forced_fixed_limit (k : ℕ) : Filter.Tendsto (fun Δ => ↑k * (Real.log ↑Δ + 13 * √↑Δ) / ↑Δ) Filter.atTop (nhds 0)
+V6.Color.forced_unbounded_limit : Filter.Tendsto (fun k => 2 / ↑k) Filter.atTop (nhds 0)
+V6.Color.destSet_card {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {η : Fin D} {A : Finset (Fin D)}
+  {Z : Finset V} {W : V → Finset (Fin D)} (h : P.Fails x y η false A A Z W) (sub : P.marks x y ⊆ Z) :
+  (P.destSet x y Z).card + Z.card = D
+V6.Color.destSet_rate {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {η : Fin D} {A : Finset (Fin D)}
+  (Z : P.Space x y → Finset V) (W : P.Space x y → V → Finset (Fin D))
+  (H : ∀ (Q : P.Space x y), (↑Q).Fails x y η false A A (Z Q) (W Q)) (sub : ∀ (Q : P.Space x y), (↑Q).marks x y ⊆ Z Q) :
+  (V6.Loss.mean fun Q => ↑((↑Q).destSet x y (Z Q)).card) / ↑D = 1 - (V6.Loss.mean fun Q => ↑(Z Q).card) / ↑D
+V6.Color.Fails.marks_total {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {η : Fin D}
+  {A I : Finset (Fin D)} {Z : Finset V} {W : V → Finset (Fin D)} {β : ℝ} (h : P.Fails x y η false A I Z W)
+  (sub : P.marks x y ⊆ Z) (hI : 2 < I.card) (lo : 0 ≤ β) (hi : β ≤ 1) :
+  ∑ z ∈ P.marks x y, V6.Color.price β (D - P.deg x y z) ≤ ↑(P.forcedSet false A Z W).card
+V6.Joint.lemma_6_3 {ε T : ℝ} (ht : 0 ≤ T) (ep : 0 < ε) :
+  ∃ D₀ m₀, V6.Joint.JointUniform T ε D₀ m₀ ∧ V6.Joint.JointProduct T ε D₀
+V6.Joint.JointUniform (T ε : ℝ) (D₀ m₀ : ℕ) : Prop
+V6.Joint.JointProduct (T ε : ℝ) (D₀ : ℕ) : Prop
+V6.Joint.JointBound {V : Type} [Fintype V] {D : ℕ} (G : V6.Graph V) (P : V6.Color V D) (x y : V) (e : Fin D)
+  (fixed : Bool) (I : Finset (Fin D)) (l : ℕ) (T ε : ℝ) : Prop
+V6.Joint.uniform_estimates {ε T : ℝ} (ht : 0 ≤ T) (ep : 0 < ε) : ∃ D₀ m₀, V6.Joint.JointUniform T ε D₀ m₀
+V6.Joint.first_inequality {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {G : V6.Graph V} {x y : V} {e : Fin D}
+  {I R : Finset (Fin D)} {j : ℕ} {fixed : Bool} {C : Finset (Fin D)} {l n r b : ℕ} (h : G.Critical D)
+  (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e) (a : V6.Joint.Room P x I R fixed l b r n)
+  (hi : fixed = false → I = P.missing x) (sup : ∀ c ∈ C, V6.Joint.Supply P x y c R fixed j n r) :
+  let d := ↑(G.deg x);
+  V6.Joint.atCost G P x y e fixed I l / d ≤ 1 - ↑C.card / d + V6.Joint.firstError G P x y e fixed I l / d
+V6.Joint.walk_sum {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {G : V6.Graph V} {x y : V} {e : Fin D}
+  {I R : Finset (Fin D)} {j : ℕ} {fixed : Bool} {l b h M : ℕ} {g κ A₀ : ℝ} {wt : V → ℝ} (crit : G.Critical D)
+  (f : V6.Graph.Chain.Frame G P x y) (rg : V6.Joint.Range P x I R fixed l b h M) (hj : j ≤ h)
+  (threshold : fixed = true → Real.log ↑D ≤ ↑M)
+  (p : V6.Joint.Plan P x y e fixed I l (V6.Joint.primed G P x y e fixed I l)) (hg : 0 ≤ g) (hk : 0 ≤ κ) (ha : 0 ≤ A₀)
+  (hw : ∀ (t : V), wt t ≤ g * V6.Joint.L₀ G D t) (hw' : ∀ (t : V), wt t ≤ κ * V6.Joint.L₀ G D t + A₀) :
+  let X := V6.Joint.primed G P x y e fixed I l;
+  let C := V6.Joint.layer P x y e X I R fixed l M j;
+  let C' := V6.Joint.layer P x y e X I R fixed l M (j + 1);
+  V6.Joint.walks G x X wt ≤
+    g * ↑X.card * (↑(G.deg x) - ↑C.card) + (↑(G.deg x) * (V6.Joint.bill b M * g) + ↑C'.card * (2 / 3 * κ * ↑D + A₀)) +
+      g * V6.Joint.costError G p
+V6.Joint.both {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {G : V6.Graph V} {x y : V} {e : Fin D}
+  {I R : Finset (Fin D)} {fixed : Bool} {l b h M : ℕ} (crit : G.Critical D) (f : V6.Graph.Chain.Frame G P x y)
+  (he : P.miss y e) (rg : V6.Joint.Range P x I R fixed l b h M) (hh : 0 < h) (hi : fixed = false → I = P.missing x)
+  (threshold : fixed = true → Real.log ↑D ≤ ↑M)
+  (p : V6.Joint.Plan P x y e fixed I l (V6.Joint.primed G P x y e fixed I l)) :
+  let X := V6.Joint.primed G P x y e fixed I l;
+  let d := ↑(G.deg x);
+  ∃ c,
+    0 ≤ c ∧
+      c ≤ d ∧
+        V6.Joint.atCost G P x y e fixed I l / d ≤ 1 - c / d + V6.Joint.firstError G P x y e fixed I l / d ∧
+          ∀ (wt : V → ℝ) (g κ A₀ : ℝ),
+            0 ≤ g →
+              0 ≤ κ →
+                0 ≤ A₀ →
+                  (∀ (t : V), wt t ≤ g * V6.Joint.L₀ G D t) →
+                    (∀ (t : V), wt t ≤ κ * V6.Joint.L₀ G D t + A₀) →
+                      V6.Joint.walks G x X wt / (d * ↑D) ≤
+                        (1 - c / d) * (↑X.card / ↑D) * g + 2 / 3 * (c / d) * κ +
+                            g * (1 / ↑h + V6.Joint.bill b M / ↑D + V6.Joint.costError G p / (d * ↑D)) +
+                          A₀ / ↑D
+V6.Joint.scalar_thresholds {ε : ℝ} (ep : 0 < ε) :
+  ∃ D₀ m₀,
+    ∀ {D d k m b M : ℕ} {fixed : Bool} {F C Y : ℝ},
+      D₀ ≤ D →
+        0 < d →
+          d + m = D →
+            k = m + 1 →
+              ↑b ≤ 22 * Real.log ↑D →
+                ↑M ≤ Real.log ↑D ^ 2 →
+                  (fixed = true → ↑m ≤ √(Real.log ↑D)) →
+                    (fixed = false → m₀ ≤ m) →
+                      F ≤ V6.Joint.firstAllowance D d k fixed →
+                        C ≤ V6.Joint.edgeAllowance D d k b fixed + V6.Joint.edgeRate D k b fixed * Y →
+                          0 ≤ Y →
+                            Y / (↑d * ↑D) ≤ 3 + 6 * (2 * ↑b + 1) * ↑M / ↑D + C / (↑d * ↑D) →
+                              F / ↑d + C / (↑d * ↑D) + 6 * (2 * ↑b + 1) * ↑M / ↑D ≤ ε
+V6.Joint.event_point {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {G : V6.Graph V} {x y : V} {e : Fin D}
+  {I R : Finset (Fin D)} {fixed : Bool} {l b h M : ℕ} {ε T τ : ℝ} (crit : G.Critical D)
+  (f : V6.Graph.Chain.Frame G P x y) (he : P.miss y e) (rg : V6.Joint.Range P x I R fixed l b h M) (hh : 0 < h)
+  (hi : fixed = false → I = P.missing x) (threshold : fixed = true → Real.log ↑D ≤ ↑M)
+  (p : V6.Joint.Plan P x y e fixed I l (V6.Joint.primed G P x y e fixed I l)) (hT : 0 ≤ T) (hτ : 0 < τ)
+  (ht : 1 / ↑h ≤ τ) (dt : 1 / ↑D ≤ τ) (hε : (4 * T + 2) * τ ≤ ε)
+  (small :
+    V6.Joint.firstError G P x y e fixed I l / ↑(G.deg x) + V6.Joint.costError G p / (↑(G.deg x) * ↑D) +
+        V6.Joint.bill b M / ↑D ≤
+      τ) :
+  V6.Joint.JointBound G P x y e fixed I l T ε
+V6.FailWalk.proposition_6_4 :
+  (∀ (m : ℕ), 13 ≤ m → ∀ (δ : ℝ), 0 < δ → ∀ᶠ (D : ℕ) in Filter.atTop, V6.FailWalk.FixedProduct D m δ) ∧
+    ∀ (δ : ℝ), 0 < δ → ∃ N, ∀ᶠ (D : ℕ) in Filter.atTop, V6.FailWalk.UnboundedProduct D δ N
+V6.FailWalk.FixedProduct (D m : ℕ) (ε : ℝ) : Prop
+V6.FailWalk.UnboundedProduct (D : ℕ) (δ : ℝ) (N : ℕ) : Prop
+V6.FailWalk.fixed_product (m : ℕ) (hm : 13 ≤ m) {ε : ℝ} (ep : 0 < ε) :
+  ∀ᶠ (D : ℕ) in Filter.atTop, V6.FailWalk.FixedProduct D m ε
+V6.FailWalk.unbounded_product {δ : ℝ} (dp : 0 < δ) : ∃ N, ∀ᶠ (D : ℕ) in Filter.atTop, V6.FailWalk.UnboundedProduct D δ N
+V6.FailWalk.fixed_eventually (k : ℕ) {ε : ℝ} (ep : 0 < ε) : ∀ᶠ (D : ℕ) in Filter.atTop, V6.FailWalk.FixedBound D k ε
+V6.FailWalk.Large.eventual_walk {δ : ℝ} (dp : 0 < δ) : ∃ N, ∀ (D k : ℕ), N ≤ D → N ≤ k → V6.FailWalk.Large.Sound D k δ
+V6.FailWalk.Large.failure_bound {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {G : V6.Graph V} {e : Fin D}
+  {n : ℕ} {β : ℝ} {L : V → ℝ} {δ : ℝ} (crit : G.Critical D) (frame : V6.Graph.Chain.Frame G P x y) (he : P.miss y e)
+  (h : V6.FailWalk.Large.Sound D (P.missing x).card δ) (ll : 40 ≤ n)
+  (drop : V6.FailWalk.Large.Drop P x y e (P.missing x) n (V6.FailWalk.Large.levels D (P.missing x).card))
+  (lp : ∀ (t : V), 0 ≤ L t) (cap : ∀ (t : V), L t ≤ V6.FailWalk.Batch.reference G D t) (lb : L x ≤ 2 / 3 * ↑D)
+  (bp : 0 ≤ β) (bu : β ≤ 1) :
+  V6.FailWalk.Large.failurePay G P x y e (P.missing x) n L β ≤
+    V6.FailWalk.Large.target (↑(G.deg x) / ↑D) (V6.FailWalk.Large.dest P x y e (P.missing x) n) β + δ
+V6.FailWalk.Large.level_ok {V : Type} [Fintype V] {D n : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y : V}
+  (crit : G.Critical D) (frame : V6.Graph.Chain.Frame G P x y)
+  (hn : n < V6.FailWalk.Large.levels D (P.missing x).card) : ↑(n + 1) ≤ Real.log ↑D ∧ ↑(n + 1) ≤ √↑(G.p D x)
+V6.FailWalk.Large.meanZ_eq {V : Type} [Fintype V] {D n : ℕ} {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D}
+  {A : Finset (Fin D)} (B : V6.FailWalk.Large G P x y e A n false) : B.meanZ = 1 - V6.FailWalk.Large.dest P x y e A n
+V6.FailWalk.Large.absorption {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {A : Finset (Fin D)}
+  {G : V6.Graph V} {e : Fin D} {l n : ℕ} {marks : Bool} (B : V6.FailWalk.Large G P x y e A n marks)
+  (crit : G.Critical D) (frame : V6.Graph.Chain.Frame G P x y) (hd : 64 ≤ D) (hk : 136 ≤ A.card) (hl : 8 ≤ l)
+  (drop :
+    (V6.Loss.mean fun Q => V6.Persist.countZ (↑Q) x y e A n) ≤
+      (V6.Loss.mean fun Q => V6.Persist.countZ (↑Q) x y e A (n + 1)) + 2 * ↑D / ↑l)
+  (h₁ : V6.FailWalk.Batch.factor D 0 ≤ 1 / 4) (h₂ : V6.FailWalk.Batch.coverFee D 0 ≤ 1)
+  (h₃ : V6.FailOmit.rate 3 200 D ≤ 1) :
+  B.massRate (V6.FailWalk.Batch.reference G D) ≤ 100 ∧ B.walkRate (V6.FailWalk.Batch.reference G D) ≤ 200
+V6.FailWalk.Large.mass_full {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {A : Finset (Fin D)}
+  {G : V6.Graph V} {e : Fin D} {l n : ℕ} {marks : Bool} (B : V6.FailWalk.Large G P x y e A n marks) {L : V → ℝ} {ε : ℝ}
+  (crit : G.Critical D) (frame : V6.Graph.Chain.Frame G P x y) (hd : 64 ≤ D) (hk : 200 ≤ A.card)
+  (hkε : 271 ≤ ε * ↑A.card) (hl : 0 < l) (ll : 40 ≤ n) (ep : 0 < ε)
+  (drop :
+    (V6.Loss.mean fun Q => V6.Persist.countZ (↑Q) x y e A n) ≤
+      (V6.Loss.mean fun Q => V6.Persist.countZ (↑Q) x y e A (n + 1)) + 2 * ↑D / ↑l)
+  (lp : ∀ (t : V), 0 ≤ L t) (cap : ∀ (t : V), L t ≤ V6.FailWalk.Batch.reference G D t) (mass : B.massRate L ≤ 100)
+  (avg : B.walkRate (V6.FailWalk.Batch.reference G D) ≤ 200) :
+  let s := ↑(G.deg x) / ↑D;
+  B.massRate L ≤
+    s * V6.FailWalk.affine s B.meanZ - B.tf + V6.FailWalk.Large.err D A.card l ε - V6.FailOmit.rate 3 200 D - 3 / ↑D
+V6.FailWalk.Large.main {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {A : Finset (Fin D)} {G : V6.Graph V}
+  {e : Fin D} {l n : ℕ} {marks : Bool} {F : P.Space x y → Fin D → V → Finset (V × V)}
+  (B : V6.FailWalk.Large G P x y e A n marks) (crit : G.Critical D) (frame : V6.Graph.Chain.Frame G P x y)
+  (hk : 136 ≤ A.card) (hl : 0 < l)
+  (drop :
+    (V6.Loss.mean fun Q => V6.Persist.countZ (↑Q) x y e A n) ≤
+      (V6.Loss.mean fun Q => V6.Persist.countZ (↑Q) x y e A (n + 1)) + 2 * ↑D / ↑l)
+  (ok : ∀ (Q : P.Space x y) (d : Fin D) (t : V), ∀ p ∈ F Q d t, V6.FailDraw.Eligible (↑Q) x y e n (B.chosen Q) d t p)
+  (ctx : ∀ (Q : P.Space x y), V6.FailWalk.within G (B.SZ Q) (F Q)) :
+  let s := ↑(G.deg x) / ↑D;
+  B.cost F ≤ s * V6.FailWalk.affine s B.meanZ - B.tf + 1000 / ↑A.card + 120 / ↑l + 96 / √↑D + 4 * B.restore F
+V6.FailWalk.Large.rough {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {A : Finset (Fin D)}
+  {G : V6.Graph V} {e : Fin D} {l n : ℕ} {marks : Bool} {F : P.Space x y → Fin D → V → Finset (V × V)}
+  (B : V6.FailWalk.Large G P x y e A n marks) (crit : G.Critical D) (frame : V6.Graph.Chain.Frame G P x y) (hd : 64 ≤ D)
+  (hk : 136 ≤ A.card) (hl : 8 ≤ l)
+  (drop :
+    (V6.Loss.mean fun Q => V6.Persist.countZ (↑Q) x y e A n) ≤
+      (V6.Loss.mean fun Q => V6.Persist.countZ (↑Q) x y e A (n + 1)) + 2 * ↑D / ↑l)
+  (ok : ∀ (Q : P.Space x y) (d : Fin D) (t : V), ∀ p ∈ F Q d t, V6.FailDraw.Allowed (↑Q) x y e n d t p)
+  (ctx : ∀ (Q : P.Space x y), V6.FailWalk.within G (B.SZ Q) (F Q)) : B.cost F ≤ 64
+V6.FailCover.restore_mean {V : Type} [Fintype V] {D l : ℕ} {P : V6.Color V D} {G : V6.Graph V} {x y : V} {e : Fin D}
+  {R : Finset (Fin D)} {ε K : ℝ} (h : G.Critical D) (f : V6.Graph.Chain.Frame G P x y) (hd : 64 ≤ D)
+  (q : (Q : P.Space x y) → V6.FailCover.Data G (↑Q) x y e false R l) (hp : 0 < ε) (hk : 200 ≤ (P.missing x).card)
+  (hkε : 271 ≤ ε * ↑(P.missing x).card) (ll : 40 ≤ l) (J : V → ℝ) (jp : ∀ (t : V), 0 ≤ J t)
+  (lg : ∀ (t : V), Real.log ↑D ^ 2 < ↑(G.p D t) → Real.log ↑D ^ 2 - 1 ≤ J t)
+  (avg : (V6.Loss.mean fun Q => ∑ z ∈ (q Q).S, V6.DCount.T2 G D J z) / ↑D ≤ K) :
+  (V6.Loss.mean fun Q => V6.FailDraw.restoreCount (↑Q) x y e l (q Q).W ((q Q).fullTests ε)) / ↑D ^ 3 ≤
+    V6.FailCover.familyRate ⌈24 / (ε / 2 / 2) ^ 6⌉₊ K D + 2 * ε + 800 / ε / ↑(P.missing x).card
+V6.FailCover.Data.large_bounded {V : Type} [Fintype V] {D l : ℕ} {P : V6.Color V D} {G : V6.Graph V} {x y z : V}
+  {e : Fin D} {R : Finset (Fin D)} (q : V6.FailCover.Data G P x y e false R l) {ε : ℝ} {E : Finset (V × V)}
+  (hz : z ∈ q.S) (hp : 0 < ε) (hk : 2 ≤ (P.missing x).card) (hkε : 271 ≤ ε * ↑(P.missing x).card) (ll : 40 ≤ l)
+  (sub : E ⊆ q.paths z) (good : ∀ p ∈ E, ε * ↑D ≤ q.successMass z p) : q.bounded z E ⌈24 / (ε / 2 / 2) ^ 6⌉₊
+V6.LastArms.conflict {V : Type} [Fintype V] {D : ℕ} {P Q : V6.Color V D} {x y z : V} {e a : Fin D} {l : ℕ}
+  {J W F : Finset (Fin D)} {w r : Fin 4 → V} {H : Fin 4 → Finset (Fin D)} (blank : P.Blank x y) (my : P.miss y e)
+  (yz : P.edge y z a) (fw : P.witness x y z a e false (P.missing x) (P.missing x) (l + 1) W)
+  (sites : ∀ (i j : Fin 4), i ≠ j → V6.Arms.Sites x y z (w i) (w j) (r i) (r j)) (sz : F.card ≤ 12) (hw : W.card ≤ 1)
+  (large : 40 ≤ l) (aw : a ∉ W ∧ e ∉ W) (clean : Disjoint F (insert e (insert a W))) (off : V6.Row.Off P Q x F)
+  (sj : 6 ≤ J.card) (sub : J ⊆ F ∩ P.missing x) (miss : ∀ (j : Fin 4), ∀ c ∈ J, Q.miss (r j) c)
+  (ok : ∀ (i : Fin 4), (H i).card ≤ 2) (dj : ∀ (i j : Fin 4), i ≠ j → Disjoint (H i) (H j))
+  (free : ∀ (i : Fin 4), Disjoint (H i) (F ∪ insert e (insert a W)))
+  (go :
+    ∀ (i : Fin 4) (B : Finset (Fin D)),
+      B.card ≤ 90 →
+        Disjoint (H i) B →
+          ∃ K,
+            Disjoint K B ∧
+              K.card ≤ 7 ∧
+                ∃ Q,
+                  V6.Row.Off P Q x K ∧
+                    ∃ b ∈ K, ∃ c ∈ K, P.miss x b ∧ P.miss x c ∧ Q.edge z (w i) b ∧ Q.edge (w i) (r i) c) :
+  False
+V6.FailDraw.Usable.arm {V : Type} [Fintype V] {D l : ℕ} {P : V6.Color V D} {x y z w t : V} {a e β g d i j : Fin D}
+  {W B : Finset (Fin D)} (h : V6.FailDraw.Usable P x y z w t a e β g d i j W l) (yz : P.edge y z a)
+  (wit : P.witness x y z a e false (P.missing x) (P.missing x) (l + 1) W) (bo : β ∉ B) (go : g ∉ B) (sz : B.card ≤ 90)
+  (dis : Disjoint {d, i, j} B) :
+  ∃ K,
+    Disjoint K B ∧
+      K.card ≤ 7 ∧ ∃ Q, V6.Row.Off P Q x K ∧ ∃ b ∈ K, ∃ c ∈ K, P.miss x b ∧ P.miss x c ∧ Q.edge z w b ∧ Q.edge w t c
+V6.FailWalk.Batch.combine {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {A I : Finset (Fin D)}
+  {G : V6.Graph V} {e : Fin D} {l n : ℕ} {α : ℝ} (B : V6.FailWalk.Batch G P x y e A I n) {L : V → ℝ}
+  (crit : G.Critical D) (frame : V6.Graph.Chain.Frame G P x y) (hd : 64 ≤ D) (hr : 0 < V6.FailOmit.cutoff D)
+  (small : 2 * V6.FailOmit.cutoff D * (↑D ^ (2 / 3) + 2) ≤ ↑D) (sub : I ⊆ A) (res : (A \ I).card = 3) (hm : 11 ≤ I.card)
+  (good : ∑ v ∈ P.allNbr x y y, ↑(D - P.deg x y v) ≤ ↑D * Real.log ↑D) (hl : 0 < l)
+  (drop :
+    (V6.Loss.mean fun q => V6.FailWalk.prev (↑q) x y e A I n) ≤
+      (V6.Loss.mean fun q => V6.FailWalk.prev (↑q) x y e A I (n + 1)) + 2 * ↑D / ↑l)
+  (h₁ : V6.FailWalk.Batch.factor D A.card ≤ 1 / 4) (h₂ : V6.FailWalk.Batch.coverFee D A.card ≤ 1)
+  (h₃ : V6.FailWalk.Batch.remainder D A.card 52 ≤ 1) (hn : 0 ≤ α) (hu : α ≤ 1 / 2) (lp : ∀ (t : V), 0 ≤ L t)
+  (cap : ∀ (t : V), L t ≤ V6.FailWalk.Batch.reference G D t) (lb : ∀ (t : V), L t ≤ α * ↑D) (p : ℕ → ℝ)
+  (hp : ∀ (u : ℕ), p u ≤ ↑u) :
+  V6.FailWalk.Batch.walkPay G P x y e A I n L p ≤
+    V6.FailWalk.Batch.envelope α (V6.FailWalk.param I) (V6.FailWalk.Batch.qRate P x y e A I n) +
+      V6.FailWalk.Batch.error D A.card l
+V6.FailWalk.Batch.uniform_bound {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y : V} {A I : Finset (Fin D)}
+  {G : V6.Graph V} {e : Fin D} {l n : ℕ} (B : V6.FailWalk.Batch G P x y e A I n) (crit : G.Critical D)
+  (frame : V6.Graph.Chain.Frame G P x y) (hd : 64 ≤ D) (hr : 0 < V6.FailOmit.cutoff D)
+  (small : 2 * V6.FailOmit.cutoff D * (↑D ^ (2 / 3) + 2) ≤ ↑D) (sub : I ⊆ A) (res : (A \ I).card = 3) (hm : 11 ≤ I.card)
+  (good : ∑ v ∈ P.allNbr x y y, ↑(D - P.deg x y v) ≤ ↑D * Real.log ↑D) (hl : 0 < l)
+  (drop :
+    (V6.Loss.mean fun q => V6.FailWalk.prev (↑q) x y e A I n) ≤
+      (V6.Loss.mean fun q => V6.FailWalk.prev (↑q) x y e A I (n + 1)) + 2 * ↑D / ↑l)
+  (h₁ : V6.FailWalk.Batch.factor D A.card ≤ 1 / 4) (h₂ : V6.FailWalk.Batch.coverFee D A.card ≤ 1)
+  (h₃ : V6.FailWalk.Batch.remainder D A.card 52 ≤ 1) :
+  B.massRate (V6.FailWalk.Batch.reference G D) ≤ 24 ∧ B.walkRate (V6.FailWalk.Batch.reference G D) ≤ 52
+V6.FailWalk.lemma_6_5 {δ : ℝ} (dp : 0 < δ) : ∀ᶠ (D : ℕ) in Filter.atTop, V6.FailWalk.MarksBound D δ
+V6.FailWalk.MarksBound (D : ℕ) (δ : ℝ) : Prop
+V6.FailWalk.loadWeight {V : Type} [Fintype V] (G : V6.Graph V) (D : ℕ) (x : V) : ℝ
+V6.FailWalk.Large.marks_step {δ : ℝ} {V : Type} [Fintype V] {D n : ℕ} {P : V6.Color V D} {x y : V} {G : V6.Graph V}
+  {e : Fin D} {A : Finset (Fin D)} {L : V → ℝ} (B : V6.FailWalk.Large G P x y e A n true) (crit : G.Critical D)
+  (frame : V6.Graph.Chain.Frame G P x y) (low : ↑(G.deg x) / ↑D ≤ 1 / 3) (small : 1 / ↑D ≤ δ)
+  (ub :
+    B.pay L 1 ≤
+      ↑(G.deg x) / ↑D * V6.FailWalk.affine (↑(G.deg x) / ↑D) B.meanZ + ↑(G.deg x) / ↑D * (2 / 3) * B.meanZ +
+          max 1 (1 / 4) * (B.meanZ - ↑(G.p D x) / ↑D) +
+        δ) :
+  (V6.Uni.markAvg P x y fun z => V6.DCount.T2 G D L z + ↑(G.p D z)) ≤ V6.Weights.J₀ (↑(G.deg x) / ↑D) + 4 * δ
+V6.FailWalk.Large.pay_marks {V : Type} [Fintype V] {D n : ℕ} {P : V6.Color V D} {x y : V} {G : V6.Graph V} {e : Fin D}
+  {A : Finset (Fin D)} (B : V6.FailWalk.Large G P x y e A n true) (hd : 0 < D) (blank : P.Blank x y) (L : V → ℝ) :
+  B.pay L 1 / B.meanZ = V6.Uni.markAvg P x y fun z => V6.DCount.T2 G D L z + ↑(G.p D z)
+V6.FailWalk.marks_scalar {s z p δ X u err : ℝ} (hs : 0 ≤ s) (low : s ≤ 1 / 3) (hu : 0 ≤ u) (small : u ≤ δ)
+  (sz : z = 1 - s + u) (pp : p = 1 - s) (he : err ≤ δ)
+  (bound : X ≤ s * V6.FailWalk.affine s z + s * (2 / 3) * z + 1 * (z - p) + err) : X / z ≤ V6.Weights.J₀ s + 4 * δ
+V6.Graph.Critical.lemma_6_6 {V : Type} [Fintype V] {D : ℕ} {G : V6.Graph V} (h : G.Critical D) (hD : 20 ≤ D) (M : ℕ)
+  (hM : 12 ≤ M) (hcut : 3 * M ≤ 2 * D) :
+  V6.Weights.C < 5 ∧
+    ∀ (x : V),
+      let s := ↑(G.deg x) / ↑D;
+      let m := G.p D x;
+      (13 ≤ m → V6.Weights.Valid M m s) ∧
+        ∀ (q : ℝ),
+          0 ≤ q → q ≤ s → ↑m + V6.Weights.W m ^ 2 + V6.Weights.Dc m ^ 2 ≤ V6.Weights.C + V6.Weights.S (↑D) M m s q
+V6.Weights.parameter_bound :
+  V6.Weights.C < 5 ∧
+    V6.Weights.ψ 0 = 0 ∧
+      (∀ (m : ℕ),
+          0 ≤ V6.Weights.ψ m ∧
+            V6.Weights.ψ m ≤ 2 ∧
+              2 * V6.Weights.ψ m ≤ 2 * (2 / 15) * V6.Weights.I m + V6.Weights.vf * max (↑m - 1) 0 ∧
+                V6.Weights.F m ≤ min (V6.Weights.σ * min (↑m) 12) V6.Weights.H) ∧
+        ∀ (Δ : ℝ) (M m : ℕ) (s : ℝ),
+          20 ≤ Δ →
+            12 ≤ M →
+              ↑M ≤ 2 * Δ / 3 →
+                ↑m = Δ * (1 - s) →
+                  0 ≤ s →
+                    s ≤ 1 →
+                      (13 ≤ m → V6.Weights.Valid M m s) ∧
+                        ∀ (q : ℝ),
+                          0 ≤ q →
+                            q ≤ s →
+                              ↑m + V6.Weights.W m ^ 2 + V6.Weights.Dc m ^ 2 ≤ V6.Weights.C + V6.Weights.S Δ M m s q ∧
+                                (13 ≤ m →
+                                  let w := V6.Weights.choose M m s;
+                                  ∀ (m' : ℕ),
+                                    0 ≤ V6.Weights.K w.μ w.j q ∧
+                                      V6.Weights.K w.μ w.j q ≤ V6.Weights.g w.μ w.j q ∧
+                                        V6.Weights.g w.μ w.j q ≤ 2 ∧
+                                          0 ≤ V6.Weights.bx Δ w.μ w.j q m' ∧
+                                            V6.Weights.bx Δ w.μ w.j q m' ≤ V6.Weights.g w.μ w.j q * V6.Weights.L₀ Δ m' ∧
+                                              V6.Weights.bx Δ w.μ w.j q m' ≤
+                                                V6.Weights.K w.μ w.j q * V6.Weights.L₀ Δ m' + 24)
+V6.Weights.sign_condition (M m : ℕ) (s : ℝ) (hm : 13 ≤ m) (hs : 0 ≤ s) (hh : s ≤ 1) :
+  let w := V6.Weights.choose M m s;
+  Antitone fun q =>
+    (if m ≤ M then V6.Weights.Φf (V6.Weights.tOf m) q else V6.Weights.Φ s (V6.Weights.u s) w.v q) + 2 * w.j * q
+V6.Weights.fixed_phi (t q : ℝ) (ht : 0 ≤ t) :
+  V6.Weights.Φf t q =
+    4 * V6.Weights.vf * (1 - q) -
+      V6.Weights.vf ^ 2 *
+        ((1 / 6 * (3 - 1 / 6) + (2 - V6.Weights.ω t) / V6.Weights.R₀ t) * (1 - q) + V6.Weights.B t / V6.Weights.R₀ t)
+V6.Weights.tail_phi (s u v q : ℝ) (hv : 0 < v) :
+  V6.Weights.Φ s u v q =
+    4 * v * (1 - q) - v ^ 2 * (s * (1 + (u + 1 + V6.Weights.c s) * (1 - q)) + max (2 * (2 / 15) / v) (1 / 4) * (s - q))
+V6.Color.destination {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {x y v u : V} {a i j : Fin D} (B : P.Blank x y)
+  (hd : P.deg x y y ≤ D) (hyu : P.edge y u a) (hxv : P.edge x v a) (hi : P.miss x i) (hj : P.miss x j) (ne : i ≠ j)
+  (hu : P.miss u i) : P.sees v i ∧ ∀ (t : V), P.edge v t i → ¬P.miss t j
+V6.Color.two_moves {V : Type} {D : ℕ} {P : V6.Color V D} {x y w t v u : V} {i j k c : Fin D} [Fintype V]
+  (h : P.Blank x y) (hd : ∀ (z : V), P.deg x y z ≤ D) (ew : P.edge w t c) (ev : P.edge v u c)
+  (distinct : ¬(w = v ∧ t = u ∨ w = u ∧ t = v)) (xt : x ≠ t) (xu : x ≠ u) (mi : P.miss t i) (mj : P.miss u j)
+  (xi : P.miss x i) (xj : P.miss x j) (xk : P.miss x k) (cc : ¬P.miss x c) (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
+  ¬P.Moves x y w {i, j, k, c} ∨ ¬P.Moves x y v {i, j, k, c}
+V6.Row.claim_8_1 {V : Type} {D : ℕ} {P B : V6.Color V D} {a e b g h : Fin D} {I O F : Finset (Fin D)}
+  {L : V6.Row.Sites V} {R W : Finset (Fin D)} {l m : Bool → Fin D} [Fintype V] {fixed : Bool} {level : ℕ}
+  (witness : P.witness L.x L.y L.z a e fixed (P.missing L.x) R level W) (eq : F = P.missing L.x \ R ∪ W)
+  (sz : fixed = true → 11 ≤ R.card) (o : V6.Row.Opened P B L F I O a e b) (ed : V6.Row.RowPair P L I O g h)
+  (labs : V6.Row.FourLabels g h l m)
+  (ft :
+    ∀ (i : Bool), V6.Row.Admits P L.x L.w L.t (V6.Row.shield F I O a e) (insert e (insert a I)) (R \ I) g (l i) fixed)
+  (fu :
+    ∀ (j : Bool), V6.Row.Admits P L.x L.w L.u (V6.Row.shield F I O a e) (insert e (insert a I)) (R \ I) h (m j) fixed) :
+  False
+V6.Row.fixed_row {V : Type} {D : ℕ} {P B : V6.Color V D} {a e b g h : Fin D} {I O F : Finset (Fin D)}
+  {L : V6.Row.Sites V} {N : Finset (Fin D)} {l m : Bool → Fin D} [Fintype V] (o : V6.Row.Opened P B L F I O a e b)
+  (ed : V6.Row.RowPair P L I O g h) (stop : V6.Row.Stops P L.x L.y a e F) (hn : 9 ≤ N.card)
+  (labs : V6.Row.FourLabels g h l m)
+  (ft : ∀ (i : Bool), V6.Row.FixedFlex P L.x L.w L.t (V6.Row.shield F I O a e) (insert e (insert a I)) N g (l i))
+  (fu : ∀ (j : Bool), V6.Row.FixedFlex P L.x L.w L.u (V6.Row.shield F I O a e) (insert e (insert a I)) N h (m j)) :
+  False
+V6.Select.choose_pairs {α : Type} [DecidableEq α] {N : Finset α} {D₁ D₂ : Bool → Finset α}
+  {E₁ E₂ : Bool → Finset (Finset α)} (hn : 9 ≤ N.card) (h₁ : ∀ (i : Bool), V6.Select.Flex N (D₁ i) (E₁ i))
+  (h₂ : ∀ (i : Bool), V6.Select.Flex N (D₂ i) (E₂ i)) :
+  ∃ i j e f p q, e ∈ E₁ i ∧ f ∈ E₂ j ∧ Disjoint e f ∧ p ∈ D₁ !i ∧ q ∈ D₂ !j ∧ p ≠ q ∧ p ∉ e ∪ f ∧ q ∉ e ∪ f
+V6.Arms.lemma_8_2 {V : Type} [Fintype V] {D : ℕ} {P : V6.Color V D} {K J : Finset (Fin D)} {x y z : V} {e a : Fin D}
+  {w t : Fin 4 → V} {b c : Fin 4 → Fin D} (H : V6.Arms.Four K P x y z e a w t b c J) : V6.Row.Completes K P x y
+structure V6.Graph (V : Type) : Type
+number of parameters: 1
+fields:
+  V6.Graph.adj : V → V → Prop
+  V6.Graph.symm : ∀ {u v : V}, self.adj u v → self.adj v u
+  V6.Graph.loop : ∀ {u : V}, ¬self.adj u u
+constructor:
+  V6.Graph.mk {V : Type} (adj : V → V → Prop) (symm : ∀ {u v : V}, adj u v → adj v u) (loop : ∀ {u : V}, ¬adj u u) :
+    V6.Graph V
+structure V6.Color (V : Type) (D : ℕ) : Type
+number of parameters: 2
+fields:
+  V6.Color.edge : V → V → Fin D → Prop
+  V6.Color.symm : ∀ {u v : V} {c : Fin D}, self.edge u v c → self.edge v u c
+  V6.Color.loop : ∀ {u : V} {c : Fin D}, ¬self.edge u u c
+  V6.Color.det : ∀ {u v w : V} {c : Fin D}, self.edge u v c → self.edge u w c → v = w
+  V6.Color.uniq : ∀ {u v : V} {c d : Fin D}, self.edge u v c → self.edge u v d → c = d
+constructor:
+  V6.Color.mk {V : Type} {D : ℕ} (edge : V → V → Fin D → Prop) (symm : ∀ {u v : V} {c : Fin D}, edge u v c → edge v u c)
+    (loop : ∀ {u : V} {c : Fin D}, ¬edge u u c) (det : ∀ {u v w : V} {c : Fin D}, edge u v c → edge u w c → v = w)
+    (uniq : ∀ {u v : V} {c d : Fin D}, edge u v c → edge u v d → c = d) : V6.Color V D
+def V6.Graph.Colorable : {V : Type} → V6.Graph V → ℕ → Prop :=
+fun {V} G D => ∃ P, ∀ (u v : V), P.adj u v ↔ G.adj u v
+structure V6.Graph.ProperSub {V : Type} (G : V6.Graph V) (W : Set V) (H : V6.Graph V) : Prop
+number of parameters: 4
+fields:
+  V6.Graph.ProperSub.edges : ∀ {u v : V}, H.adj u v → G.adj u v
+  V6.Graph.ProperSub.ends : ∀ {u v : V}, H.adj u v → u ∈ W ∧ v ∈ W
+  V6.Graph.ProperSub.strict : (∃ u, u ∉ W) ∨ ∃ u v, G.adj u v ∧ ¬H.adj u v
+constructor:
+  V6.Graph.ProperSub.mk {V : Type} {G : V6.Graph V} {W : Set V} {H : V6.Graph V}
+    (edges : ∀ {u v : V}, H.adj u v → G.adj u v) (ends : ∀ {u v : V}, H.adj u v → u ∈ W ∧ v ∈ W)
+    (strict : (∃ u, u ∉ W) ∨ ∃ u v, G.adj u v ∧ ¬H.adj u v) : G.ProperSub W H
+def V6.Graph.LargeTarget : Prop :=
+∃ D₀, ∀ (V : Type) [inst : Fintype V] (G : V6.Graph V) (D : ℕ), D₀ ≤ D → G.Critical D → ↑D - 5 < G.avg
+def V6.Asym.score : {V : Type} → [inst : Fintype V] → V6.Graph V → ℕ → ℕ → (V → ℝ) → V → ℝ :=
+fun {V} [Fintype V] G D M q x => V6.Weights.S (↑D) M (G.p D x) (↑(G.deg x) / ↑D) (q x)
+def V6.Asym.front : {V : Type} → [inst : Fintype V] → V6.Graph V → ℕ → (V → ℝ) → (V → ℝ) → ℝ :=
+fun {V} [Fintype V] G D P M => V6.Uni.energy (fun x => V6.Weights.W (G.p D x)) P + V6.Uni.energy (V6.Asym.D' G D) M
+structure V6.Asym.Conditions (D M : ℕ) (ε : ℝ) : Prop
+number of parameters: 3
+fields:
+  V6.Asym.Conditions.hd : 20000 ≤ D
+  V6.Asym.Conditions.hm : 12 ≤ M
+  V6.Asym.Conditions.lim : 6 * M ≤ D
+  V6.Asym.Conditions.high : ↑M ≤ √(Real.log ↑D)
+  V6.Asym.Conditions.ep : 0 < ε
+  V6.Asym.Conditions.eu : ε ≤ 1
+  V6.Asym.Conditions.small : ↑(M + 1) / ↑D ≤ ε
+  V6.Asym.Conditions.dirty : ↑M / Real.log ↑D ≤ ε
+  V6.Asym.Conditions.fixed : ∀ k ≤ M + 1, V6.FailWalk.FixedBound D k ε
+  V6.Asym.Conditions.prices : ∀ k ≤ M + 1, V6.FailWalk.priceError D k ≤ ε
+  V6.Asym.Conditions.large : ∀ (k : ℕ), M ≤ k → V6.FailWalk.Large.Sound D k ε
+  V6.Asym.Conditions.joint : ∃ D₀ m₀, D₀ ≤ D ∧ m₀ ≤ M ∧ V6.Joint.JointUniform 24 ε D₀ m₀
+  V6.Asym.Conditions.mark : ∀ {V : Type} [inst : Fintype V] {G : V6.Graph V} {π : V → V → V6.Color V D},
+      G.Critical D →
+        V6.LowSquare.Realizes G (V6.Uni.lows G D Finset.univ) π →
+          ∀ (P0 : V → ℝ),
+            (∀ (z : V), P0 z ≤ 2 * V6.DCount.T2 G D (V6.FailWalk.loadWeight G D) z) →
+              ∑ x, max (↑D - 3 * ↑(G.deg x)) 0 * V6.Weights.Z₀ (↑(G.deg x) / ↑D) ≤
+                V6.Uni.energy (fun z => V6.Weights.W (G.p D z) - P0 z)
+                    (V6.LowSquare.K₀ G (V6.Uni.lows G D Finset.univ) π (3 / 8)) +
+                  ε * ↑(Fintype.card V)
+constructor:
+  V6.Asym.Conditions.mk {D M : ℕ} {ε : ℝ} (hd : 20000 ≤ D) (hm : 12 ≤ M) (lim : 6 * M ≤ D) (high : ↑M ≤ √(Real.log ↑D))
+    (ep : 0 < ε) (eu : ε ≤ 1) (small : ↑(M + 1) / ↑D ≤ ε) (dirty : ↑M / Real.log ↑D ≤ ε)
+    (fixed : ∀ k ≤ M + 1, V6.FailWalk.FixedBound D k ε) (prices : ∀ k ≤ M + 1, V6.FailWalk.priceError D k ≤ ε)
+    (large : ∀ (k : ℕ), M ≤ k → V6.FailWalk.Large.Sound D k ε)
+    (joint : ∃ D₀ m₀, D₀ ≤ D ∧ m₀ ≤ M ∧ V6.Joint.JointUniform 24 ε D₀ m₀)
+    (mark :
+      ∀ {V : Type} [inst : Fintype V] {G : V6.Graph V} {π : V → V → V6.Color V D},
+        G.Critical D →
+          V6.LowSquare.Realizes G (V6.Uni.lows G D Finset.univ) π →
+            ∀ (P0 : V → ℝ),
+              (∀ (z : V), P0 z ≤ 2 * V6.DCount.T2 G D (V6.FailWalk.loadWeight G D) z) →
+                ∑ x, max (↑D - 3 * ↑(G.deg x)) 0 * V6.Weights.Z₀ (↑(G.deg x) / ↑D) ≤
+                  V6.Uni.energy (fun z => V6.Weights.W (G.p D z) - P0 z)
+                      (V6.LowSquare.K₀ G (V6.Uni.lows G D Finset.univ) π (3 / 8)) +
+                    ε * ↑(Fintype.card V)) :
+    V6.Asym.Conditions D M ε
+'V6.Graph.theorem_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Graph.large_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Asym.two_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Asym.thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.FailSelect.Base.admit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Row.Retain.Base.admit' depends on axioms: [propext, Classical.choice, Quot.sound]
+def V6.FailWalk.FixedProduct : ℕ → ℕ → ℝ → Prop :=
+fun D m ε =>
+  ∀ {V : Type} [inst : Fintype V] {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D},
+    G.Critical D →
+      V6.Graph.Chain.Frame G P x y →
+        P.miss y e →
+          G.p D x = m →
+            V6.Joint.Tp G D y ≤ Real.log ↑D →
+              let A := P.missing x;
+              let l := ⌊Real.log ↑D⌋₊;
+              let inside := fun R => A \ ↑R;
+              let M := ↑(m - 2);
+              ∃ n,
+                (∀ (R : V6.Joint.Reserves A), l / 2 ≤ n R ∧ n R < l ∧ V6.FailWalk.dropAt P x y e (inside R) l (n R)) ∧
+                  ∀ (α β : ℝ) (L : V → ℝ),
+                    0 ≤ α →
+                      α ≤ 1 / 2 →
+                        0 ≤ β →
+                          β ≤ 1 →
+                            (∀ (t : V), 0 ≤ L t) →
+                              (∀ (t : V), L t ≤ V6.FailWalk.Batch.reference G D t) →
+                                (∀ (t : V), L t ≤ α * ↑D) →
+                                  (V6.Loss.mean fun R =>
+                                      V6.FailWalk.Batch.walkPay G P x y e A (inside R) (n R) L (V6.Color.price β)) ≤
+                                    V6.FailWalk.Batch.envelope α (1 / (M - 1))
+                                        (V6.Loss.mean fun R => V6.FailWalk.Batch.qRate P x y e A (inside R) (n R)) +
+                                      ε
+def V6.FailWalk.UnboundedProduct : ℕ → ℝ → ℕ → Prop :=
+fun D δ N =>
+  ∀ {V : Type} [inst : Fintype V] {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D},
+    G.Critical D →
+      V6.Graph.Chain.Frame G P x y →
+        P.miss y e →
+          N ≤ G.p D x →
+            let A := P.missing x;
+            let l := V6.FailWalk.Large.levels D A.card;
+            let s := ↑(G.deg x) / ↑D;
+            ∃ n,
+              l / 2 ≤ n ∧
+                n < l ∧
+                  V6.FailWalk.Large.Drop P x y e A n l ∧
+                    ∀ (α β : ℝ) (L : V → ℝ),
+                      0 ≤ α →
+                        α ≤ 2 / 3 →
+                          0 ≤ β →
+                            β ≤ 1 →
+                              (∀ (t : V), 0 ≤ L t) →
+                                (∀ (t : V), L t ≤ V6.FailWalk.Batch.reference G D t) →
+                                  (∀ (t : V), L t ≤ α * ↑D) →
+                                    V6.FailWalk.Large.failurePay G P x y e A n L β ≤
+                                      V6.FailWalk.Large.target s (V6.FailWalk.Large.dest P x y e A n) β + δ
+def V6.FailWalk.Batch.walkPay : {V : Type} →
+  [inst : Fintype V] →
+    {D : ℕ} → V6.Graph V → V6.Color V D → V → V → Fin D → Finset (Fin D) → Finset (Fin D) → ℕ → (V → ℝ) → (ℕ → ℝ) → ℝ :=
+fun {V} [Fintype V] {D} G P x y e A I n L p =>
+  (V6.Loss.mean fun Q => ∑ z ∈ V6.FailWalk.fixedZ (↑Q) x y e A I n, (V6.DCount.T2 G D L z + p (G.p D z))) / ↑D
+def V6.FailWalk.Batch.envelope : ℝ → ℝ → ℝ → ℝ :=
+fun α t q => (α * (3 - α) + (2 - V6.Weights.ω t) / V6.Weights.R₀ t) * (1 - q) + V6.Weights.B t / V6.Weights.R₀ t
+def V6.FailWalk.Large.target : ℝ → ℝ → ℝ → ℝ :=
+fun s q β => s * (1 + (V6.Weights.u s + 1 + V6.Weights.c s) * (1 - q)) + max β (1 / 4) * (s - q)
+def V6.FailWalk.Large.failurePay : {V : Type} →
+  [inst : Fintype V] → {D : ℕ} → V6.Graph V → V6.Color V D → V → V → Fin D → Finset (Fin D) → ℕ → (V → ℝ) → ℝ → ℝ :=
+fun {V} [Fintype V] {D} G P x y e A n L β =>
+  (V6.Loss.mean fun Q =>
+      ∑ z ∈ (↑Q).failures x y e false A A (n + 1), (V6.DCount.T2 G D L z + V6.Color.price β (G.p D z))) /
+    ↑D
+def V6.FailWalk.MarksBound : ℕ → ℝ → Prop :=
+fun D δ =>
+  ∀ {V : Type} [inst : Fintype V] {G : V6.Graph V} {P : V6.Color V D} {x y : V},
+    G.Critical D →
+      V6.Graph.Chain.Frame G P x y →
+        ↑(G.deg x) / ↑D ≤ 1 / 3 →
+          (V6.Uni.markAvg P x y fun z => V6.DCount.T2 G D (V6.FailWalk.loadWeight G D) z + ↑(G.p D z)) ≤
+            V6.Weights.J₀ (↑(G.deg x) / ↑D) + δ
+def V6.FailWalk.loadWeight : {V : Type} → [inst : Fintype V] → V6.Graph V → ℕ → V → ℝ :=
+fun {V} [Fintype V] G D x => V6.Weights.R (G.p D x) + V6.Weights.ell (↑D) (G.p D x)
+def V6.Uni.markAvg : {V : Type} → [inst : Fintype V] → {D : ℕ} → V6.Color V D → V → V → (V → ℝ) → ℝ :=
+fun {V} [Fintype V] {D} B x y A => (V6.Loss.mean fun Q => ∑ z ∈ (↑Q).marks x y, A z) / ↑(B.missing x).card
+def V6.FailWalk.Batch.reference : {V : Type} → [inst : Fintype V] → V6.Graph V → ℕ → V → ℝ :=
+fun {V} [Fintype V] G D t => ↑(G.p D t - 1)
+'V6.FailWalk.proposition_6_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.FailWalk.lemma_6_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+def V6.Joint.JointUniform : ℝ → ℝ → ℕ → ℕ → Prop :=
+fun T ε D₀ m₀ =>
+  ∀ {D : ℕ} {V : Type} [inst : Fintype V] {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D}
+    {I R : Finset (Fin D)} {l : ℕ} {fixed : Bool},
+    let m := G.p D x;
+    D₀ ≤ D →
+      G.Critical D →
+        V6.Graph.Chain.Frame G P x y →
+          P.miss y e →
+            ↑l ≤ Real.log ↑D →
+              (fixed = true →
+                  V6.Joint.Tp G D y ≤ Real.log ↑D ∧
+                    R = P.missing x \ I ∧ I ⊆ P.missing x ∧ R.card = 3 ∧ ↑m ≤ √(Real.log ↑D)) →
+                (fixed = false → R = P.missing x ∧ I = P.missing x ∧ m₀ ≤ m ∧ ↑l ≤ √↑m) →
+                  V6.Joint.ActiveEvent G P x y e fixed I l T ε
+def V6.Joint.JointProduct : ℝ → ℝ → ℕ → Prop :=
+fun T ε D₀ =>
+  ∀ {D : ℕ} {V : Type} [inst : Fintype V] {G : V6.Graph V} {P : V6.Color V D} {x y : V} {e : Fin D},
+    D₀ ≤ D →
+      G.Critical D →
+        V6.Graph.Chain.Frame G P x y →
+          P.miss y e →
+            V6.Joint.Tp G D y ≤ Real.log ↑D →
+              3 ≤ G.p D x →
+                ↑(G.p D x) ≤ √(Real.log ↑D) →
+                  ∀ (l : V6.Joint.Reserves (P.missing x) → ℕ),
+                    (∀ (R : V6.Joint.Reserves (P.missing x)), ↑(l R) ≤ Real.log ↑D) →
+                      ∃ S,
+                        ↑(Finset.univ \ S).card / ↑(Fintype.card (P.Space x y × V6.Joint.Reserves (P.missing x))) ≤ ε ∧
+                          ∀ q ∈ S, V6.Joint.JointBound G (↑q.1) x y e true (P.missing x \ ↑q.2) (l q.2) T ε
+def V6.Joint.JointBound : {V : Type} →
+  [inst : Fintype V] → {D : ℕ} → V6.Graph V → V6.Color V D → V → V → Fin D → Bool → Finset (Fin D) → ℕ → ℝ → ℝ → Prop :=
+fun {V} [Fintype V] {D} G P x y e fixed I l T ε =>
+  let X := V6.Joint.primed G P x y e fixed I l;
+  let d := ↑(G.deg x);
+  let U := V6.Joint.atCost G P x y e fixed I l;
+  let q := ↑X.card / ↑D;
+  ∃ z,
+    0 ≤ z ∧
+      z ≤ 1 ∧
+        U / d ≤ 1 - z + ε ∧
+          ∀ (wt : V → ℝ) (g κ A₀ r : ℝ),
+            0 ≤ κ →
+              κ ≤ g →
+                g ≤ T →
+                  0 ≤ A₀ →
+                    A₀ ≤ T →
+                      0 ≤ r →
+                        r ≤ T →
+                          (∀ (t : V), wt t ≤ g * V6.Joint.L₀ G D t) →
+                            (∀ (t : V), wt t ≤ κ * V6.Joint.L₀ G D t + A₀) →
+                              V6.Joint.walks G x X wt / (d * ↑D) ≤ (1 - z) * q * g + 2 / 3 * z * κ + ε ∧
+                                r / d * U + V6.Joint.walks G x X wt / (d * ↑D) ≤ max (q * g + r) (2 * κ / 3) + ε
+def V6.Joint.primed : {V : Type} →
+  [inst : Fintype V] → {D : ℕ} → V6.Graph V → V6.Color V D → V → V → Fin D → Bool → Finset (Fin D) → ℕ → Finset V :=
+fun {V} [Fintype V] {D} G P x y e fixed I j =>
+  {v ∈ V6.Joint.kept P x y e fixed I j | fixed = true → ↑(G.p D v) ≤ Real.log ↑D ∧ V6.Joint.Tp G D v ≤ Real.log ↑D}
+def V6.Joint.kept : {V : Type} →
+  [inst : Fintype V] → {D : ℕ} → V6.Color V D → V → V → Fin D → Bool → Finset (Fin D) → ℕ → Finset V :=
+fun {V} [Fintype V] {D} P x y e fixed I j =>
+  {v ∈ V6.Joint.candidates P x y e fixed I j |
+    fixed = true → ∀ (a : Fin D) (u : V), P.edge x v a → P.edge y u a → ∀ i ∈ P.missing x, P.sees u i}
+'V6.Joint.lemma_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+def V6.Graph.LocalBound : {V : Type} → [inst : Fintype V] → V6.Graph V → ℕ → Prop :=
+fun {V} [Fintype V] G D => ∀ (U : Finset V), U.Nonempty → 2 * ∑ x ∈ U, G.p D x < 23 * (G.ball2 U).card
+structure V6.Graph.Critical {V : Type} [Fintype V] (G : V6.Graph V) (D : ℕ) : Prop
+number of parameters: 4
+fields:
+  V6.Graph.Critical.cap : ∀ (v : V), G.deg v ≤ D
+  V6.Graph.Critical.attained : ∃ v, G.deg v = D
+  V6.Graph.Critical.upper : G.Colorable (D + 1)
+  V6.Graph.Critical.lower : ¬G.Colorable D
+  V6.Graph.Critical.minimal : ∀ (W : Set V) (H : V6.Graph V), G.ProperSub W H → H.Colorable D
+constructor:
+  V6.Graph.Critical.mk {V : Type} [Fintype V] {G : V6.Graph V} {D : ℕ} (cap : ∀ (v : V), G.deg v ≤ D)
+    (attained : ∃ v, G.deg v = D) (upper : G.Colorable (D + 1)) (lower : ¬G.Colorable D)
+    (minimal : ∀ (W : Set V) (H : V6.Graph V), G.ProperSub W H → H.Colorable D) : G.Critical D
+def V6.Graph.avg : {V : Type} → [inst : Fintype V] → V6.Graph V → ℝ :=
+fun {V} [Fintype V] G => (∑ x, ↑(G.deg x)) / ↑(Fintype.card V)
+def V6.Graph.p : {V : Type} → [inst : Fintype V] → V6.Graph V → ℕ → V → ℕ :=
+fun {V} [Fintype V] G D x => D - G.deg x
+def V6.Graph.ball1 : {V : Type} → [inst : Fintype V] → V6.Graph V → Finset V → Finset V :=
+fun {V} [Fintype V] G U => U ∪ U.biUnion G.N
+def V6.Graph.ball2 : {V : Type} → [inst : Fintype V] → V6.Graph V → Finset V → Finset V :=
+fun {V} [Fintype V] G U => G.ball1 (G.ball1 U)
+def V6.Graph.UniformTarget : Prop :=
+∀ (V : Type) [inst : Fintype V] (G : V6.Graph V) (D : ℕ), G.Critical D → G.LocalBound D
+'V6.Graph.Critical.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Graph.uniform_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.DCount.lemma_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.DCount.lemma_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.DCount.lemma_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.LCount.lemma_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Row.claim_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Row.claim_8_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Color.fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Color.lemma_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Color.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Row.lemma_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Row.second_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Arms.lemma_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Five.lemma_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Graph.Critical.lemma_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Color.lemma_6_1_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Color.lemma_6_2_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Graph.Critical.lemma_6_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Color.destination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Color.two_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V6.Arms.lemma_8_2' depends on axioms: [propext, Classical.choice, Quot.sound]
